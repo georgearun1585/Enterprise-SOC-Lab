@@ -1,5 +1,3 @@
-# Enterprise-SOC-Lab
-
 # Enterprise SOC Lab
 
 ## Overview
