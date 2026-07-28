@@ -28,8 +28,8 @@ Rather than simply documenting completed tasks, each phase explains the planning
 | 01 | Lab Planning | 🚧 In Progress |
 | 02 | Windows Server 2022 Installation | 🚧 In Progress |
 | 03 | Active Directory Deployment | ✅ Complete |
-| 04 | Active Directory Administration | ⬜ Planned |
-| 05 | Windows 10 Domain Join | ⬜ Planned |
+| 04 | Windows 10 Domain Join | ⬜ Planned |
+| 05 | Active Directory Administration | ⬜ Planned |
 | 06 | Enterprise File Server & AGDLP | ⬜ Planned |
 | 07 | Group Policy | ⬜ Planned |
 | 08 | Microsoft Defender for Endpoint *(Planned)* | ⬜ Planned |
