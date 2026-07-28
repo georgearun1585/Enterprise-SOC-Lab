@@ -46,7 +46,8 @@ The objectives for this phase were to:
 
 Oracle VirtualBox was selected because it provides an excellent balance between functionality, flexibility and hardware requirements. It supports multiple isolated network types, snapshots, and enterprise operating systems without requiring expensive licensing.
 
-![VirtualBox Manager](Screenshots/virtualbox-manager-overview.png)
+![VirtualBox Manager]<img width="1506" height="723" alt="VirtualBox Manager showing all VMs" src="https://github.com/user-attachments/assets/87139d0a-4900-48a6-a780-ad63a69731c1" />
+
 
 *Figure 1 – Oracle VirtualBox Manager showing the Enterprise SOC Lab virtual machines.*
 
@@ -69,7 +70,7 @@ Future phases will introduce:
 - Microsoft Sentinel
 - Additional enterprise infrastructure
 
-![Host Hardware](Screenshots/host-system-specifications.png)
+![Host Hardware]<img width="807" height="1270" alt="Host-system Specs" src="https://github.com/user-attachments/assets/2cfcbbba-b2fa-4319-bfb9-b656d8d95f85" />
 
 *Figure 2 – Host hardware specifications used to support the Enterprise SOC Lab.*
 
@@ -81,7 +82,8 @@ Each virtual machine was allocated sufficient CPU cores, memory and storage to p
 
 ## DC01 Hardware Configuration
 
-![DC01 Hardware](Screenshots/vm-dc01-hardware-settings.png)
+![DC01 Hardware]<img width="827" height="792" alt="VM hardware settings CPU-RAM for DC01" src="https://github.com/user-attachments/assets/d3d5910d-5ea0-4509-9e8a-b14ad96cc33d" />
+
 
 *Figure 3 – Hardware configuration assigned to the Windows Server 2022 Domain Controller.*
 
@@ -89,7 +91,8 @@ Each virtual machine was allocated sufficient CPU cores, memory and storage to p
 
 ## WIN10-01 Hardware Configuration
 
-![WIN10 Hardware](Screenshots/vm-win10-hardware-settings.png)
+![WIN10 Hardware]<img width="821" height="803" alt="VM hardware settings  for WIN10-01" src="https://github.com/user-attachments/assets/c1027c05-c5b2-402a-b059-e89d0d9ae2e3" />
+
 
 *Figure 4 – Hardware configuration assigned to the Windows 10 Enterprise workstation.*
 
@@ -154,7 +157,8 @@ The NAT Network was configured within VirtualBox to provide internet access to t
 
 The Internal Network provides isolated communication between enterprise systems and forms the foundation of the Active Directory environment.
 
-![Internal Network](Screenshots/virtualbox-internal-network-settings.png)
+![Internal Network]<img width="1911" height="1023" alt="VirtualBox Internal Network configuration" src="https://github.com/user-attachments/assets/dcb16968-3313-4578-b4c1-711153f972fb" />
+
 
 *Figure 9 – VirtualBox Internal Network configuration.*
 
