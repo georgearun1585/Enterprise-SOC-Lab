@@ -111,7 +111,8 @@ This design reflects common enterprise network segmentation practices where mana
 
 The primary network adapter provides outbound internet connectivity for software installation, Windows Updates and package downloads.
 
-![DC01 NAT Adapter](Screenshots/vm-dc01-adapter1-nat.png)
+![DC01 NAT Adapter](<img width="1497" height="1051" alt="VM Manager Netowrk settings DC01 adapter1" src="https://github.com/user-attachments/assets/611398af-283b-4984-a6db-0e308f877575" />
+)
 
 *Figure 5 – DC01 configured with a NAT Network adapter.*
 
@@ -121,7 +122,8 @@ The primary network adapter provides outbound internet connectivity for software
 
 The second adapter connects the Domain Controller to the isolated enterprise network where all domain communication will occur.
 
-![DC01 Internal Adapter](Screenshots/vm-dc01-adapter2-internal.png)
+![DC01 Internal Adapter](<img width="1357" height="1103" alt="VM Manager Netowrk settings DC01 adapter2" src="https://github.com/user-attachments/assets/c71bcf51-87a5-4175-9327-aa75050fcaaf" />
+)
 
 *Figure 6 – DC01 connected to the Internal Network.*
 
