@@ -111,8 +111,8 @@ This design reflects common enterprise network segmentation practices where mana
 
 The primary network adapter provides outbound internet connectivity for software installation, Windows Updates and package downloads.
 
-![DC01 NAT Adapter](<img width="1497" height="1051" alt="VM Manager Netowrk settings DC01 adapter1" src="https://github.com/user-attachments/assets/611398af-283b-4984-a6db-0e308f877575" />
-)
+![DC01 NAT Adapter]<img width="1497" height="1051" alt="VM Manager Netowrk settings DC01 adapter1" src="https://github.com/user-attachments/assets/611398af-283b-4984-a6db-0e308f877575" />
+
 
 *Figure 5 – DC01 configured with a NAT Network adapter.*
 
@@ -133,7 +133,8 @@ The second adapter connects the Domain Controller to the isolated enterprise net
 
 The Windows 10 workstation communicates with the Domain Controller using the isolated Internal Network.
 
-![WIN10 Internal Adapter](Screenshots/vm-win10-01-adapter2-internal.png)
+![WIN10 Internal Adapter]<img width="1461" height="1172" alt="VM Manager Netowrk settings WIN10-01 adapter2" src="https://github.com/user-attachments/assets/9ef333b8-ec82-4c6c-8a6f-6470d1a494e3" />
+
 
 *Figure 7 – WIN10-01 connected to the Internal Network.*
 
@@ -143,7 +144,7 @@ The Windows 10 workstation communicates with the Domain Controller using the iso
 
 The NAT Network was configured within VirtualBox to provide internet access to the virtual machines without exposing internal enterprise services.
 
-![NAT Network](Screenshots/virtualbox-nat-network-settings.png)
+![NAT Network] <img width="1340" height="1173" alt="VM Manager Netowrk settings WIN10-01" src="https://github.com/user-attachments/assets/05d270fc-a086-4605-b80b-b0e666e9a316" />
 
 *Figure 8 – VirtualBox NAT Network configuration.*
 
