@@ -122,8 +122,8 @@ The primary network adapter provides outbound internet connectivity for software
 
 The second adapter connects the Domain Controller to the isolated enterprise network where all domain communication will occur.
 
-![DC01 Internal Adapter](<img width="1357" height="1103" alt="VM Manager Netowrk settings DC01 adapter2" src="https://github.com/user-attachments/assets/c71bcf51-87a5-4175-9327-aa75050fcaaf" />
-)
+![DC01 Internal Adapter]<img width="1357" height="1103" alt="VM Manager Netowrk settings DC01 adapter2" src="https://github.com/user-attachments/assets/c71bcf51-87a5-4175-9327-aa75050fcaaf" />
+
 
 *Figure 6 – DC01 connected to the Internal Network.*
 
