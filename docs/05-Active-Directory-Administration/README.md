@@ -2,25 +2,25 @@
 
 ## Project Overview
 
-Following the successful deployment of the Active Directory Domain Services (AD DS) environment and the successful domain join of the Windows 10 workstation, this phase focused on building the logical administrative structure of the Active Directory environment.
+Following the successful deployment of Active Directory Domain Services (AD DS) and the successful domain join of the Windows 10 workstation, this phase focused on building the logical administrative structure of the Active Directory environment.
 
-Rather than storing all objects in the default Active Directory containers, a structured Organizational Unit (OU) hierarchy was created to better reflect how enterprise environments organise users, computers and administrative resources. Security groups were then implemented using Microsoft's AGDLP model to simplify permission management and prepare the environment for future Group Policy deployment and enterprise file permissions.
+Rather than relying on the default **Users** and **Computers** containers, a structured Organizational Unit (OU) hierarchy was created to better reflect how enterprise environments organise users, workstations, security groups and administrative resources.
 
-Completing this phase establishes a scalable administrative framework that closely resembles production Active Directory environments and provides the foundation for centralized identity and access management.
+The first domain user account and security groups were also created to establish the identity management framework that will be used throughout the remainder of the Enterprise SOC Lab.
+
+This administrative foundation prepares the environment for enterprise file services, Group Policy deployment and centralized identity management.
 
 ---
 
 # Objectives
 
 - Create an enterprise Organizational Unit hierarchy
-- Create dedicated administrative containers
+- Create dedicated administrative Organizational Units
 - Create user Organizational Units
 - Create workstation Organizational Units
 - Create security group Organizational Units
-- Create standard domain user accounts
-- Create Global Security Groups
-- Create Domain Local Security Groups
-- Implement Microsoft's AGDLP access model
+- Create the first standard domain user
+- Create enterprise security groups
 - Verify Active Directory administration
 
 ---
@@ -33,19 +33,18 @@ Completing this phase establishes a scalable administrative framework that close
 | Domain Controller | DC01 |
 | Operating System | Windows Server 2022 |
 | Domain | corp.lab |
-| NetBIOS Name | CORP |
-| Management Console | Active Directory Users and Computers |
-| Authentication | Active Directory |
+| NetBIOS | CORP |
+| Management Tool | Active Directory Users and Computers |
 
 ---
 
 # Active Directory Users and Computers
 
-All administrative tasks during this phase were completed using **Active Directory Users and Computers (ADUC)**.
+All administrative tasks were completed using **Active Directory Users and Computers (ADUC)**.
 
-ADUC provides centralized administration of Active Directory objects including users, computers, Organizational Units, groups and domain resources.
+ADUC provides centralized management of users, computers, Organizational Units and security groups within the Active Directory environment.
 
-It serves as the primary management console used by Windows administrators for day-to-day identity management.
+This console is one of the primary administration tools used by Windows Server administrators for day-to-day identity management.
 
 📸 **Paste Active Directory Users and Computers console here**
 
@@ -57,20 +56,20 @@ It serves as the primary management console used by Windows administrators for d
 
 To improve administration and prepare the environment for future Group Policy deployment, a structured Organizational Unit hierarchy was created.
 
-Instead of using the default **Users** and **Computers** containers, separate Organizational Units were created for different object types.
+Rather than storing objects inside the default Active Directory containers, dedicated Organizational Units were created for administrative resources, users, workstations and security groups.
 
-This approach improves delegation, simplifies administration and allows Group Policy Objects (GPOs) to target specific resources.
+This approach provides a cleaner administrative structure and enables policies to be applied to specific object types.
 
 The following Organizational Units were created:
 
 - _Administration
 - People
-- Groups
 - Workstations
+- Groups
 
-📸 **Paste complete Organizational Unit hierarchy here**
+📸 **Paste complete OU hierarchy here**
 
-*Figure 2 – Organizational Unit hierarchy within the corp.lab domain.*
+*Figure 2 – Enterprise Organizational Unit hierarchy.*
 
 ---
 
@@ -78,7 +77,7 @@ The following Organizational Units were created:
 
 The **_Administration** Organizational Unit was created to contain privileged administrative accounts and future administrative resources.
 
-Separating privileged accounts from standard users is considered a security best practice as it enables different security policies, auditing and Group Policy settings to be applied independently.
+Separating privileged objects from standard users improves security and allows administrative policies to be managed independently from normal user accounts.
 
 📸 **Paste _Administration OU here**
 
@@ -88,9 +87,9 @@ Separating privileged accounts from standard users is considered a security best
 
 # People Organizational Unit
 
-The **People** Organizational Unit was created to store standard user accounts within the domain.
+The **People** Organizational Unit was created to contain standard domain user accounts.
 
-This separation provides better organisation than storing users inside the default Users container and allows future user-based Group Policies to be linked directly to the OU.
+Using a dedicated user Organizational Unit provides a structured location for user management and simplifies future Group Policy deployment.
 
 📸 **Paste People OU here**
 
@@ -102,7 +101,7 @@ This separation provides better organisation than storing users inside the defau
 
 The **Workstations** Organizational Unit was created to contain all domain-joined endpoint devices.
 
-This Organizational Unit will later receive workstation-specific Group Policies including security baselines, Defender configuration, BitLocker policies and Windows Update settings.
+As additional systems are added to the environment they will be placed inside this Organizational Unit where workstation-specific Group Policies can later be applied.
 
 📸 **Paste Workstations OU here**
 
@@ -112,9 +111,9 @@ This Organizational Unit will later receive workstation-specific Group Policies 
 
 # Groups Organizational Unit
 
-The **Groups** Organizational Unit stores the Active Directory Security Groups used throughout the environment.
+The **Groups** Organizational Unit was created to store Active Directory Security Groups.
 
-Keeping security groups inside their own Organizational Unit simplifies administration and makes permission management significantly easier as the environment grows.
+Maintaining security groups inside a dedicated Organizational Unit improves administration and keeps the directory structure organised as the environment grows.
 
 📸 **Paste Groups OU here**
 
@@ -124,17 +123,11 @@ Keeping security groups inside their own Organizational Unit simplifies administ
 
 # Creating the First Domain User
 
-The first standard domain user account (**John Smith**) was created inside the **People** Organizational Unit.
+The first standard domain user account (**John Smith**) was created within the **People** Organizational Unit.
 
-This account will be used throughout the remainder of the project for:
+This account will be used throughout the remainder of the project for authentication testing, file permission validation, Group Policy testing and security monitoring exercises.
 
-- Authentication testing
-- File permission validation
-- Group Policy testing
-- Access control validation
-- Security monitoring
-
-Creating a dedicated test account prevents administrative accounts from being used for normal day-to-day activities and mirrors enterprise best practices.
+Creating a dedicated test account reflects enterprise best practice by avoiding the use of administrative accounts for everyday activities.
 
 📸 **Paste John Smith user account here**
 
@@ -142,29 +135,25 @@ Creating a dedicated test account prevents administrative accounts from being us
 
 ---
 
-# User Properties
+# Reviewing User Properties
 
-After the user account was created, the account configuration was reviewed to verify that the object had been created successfully.
+Following account creation, the user properties were reviewed to verify the account configuration.
 
-At this stage the account was configured with the required password settings before being assigned to the appropriate security groups.
+At this stage the account was configured with the required password settings and prepared for future assignment to enterprise security groups.
 
-📸 **Paste General tab here**
+📸 **Paste John Smith General tab here**
 
-*Figure 8 – John Smith user properties.*
+*Figure 8 – User account properties.*
 
 ---
 
 # Creating Security Groups
 
-Role-based access control was implemented using Active Directory Security Groups.
+Enterprise security groups were created to support role-based administration.
 
-Rather than assigning permissions directly to individual users, users become members of security groups which are then granted permissions to enterprise resources.
+Rather than assigning permissions directly to individual users, enterprise environments use security groups to simplify administration and improve scalability.
 
-This approach greatly simplifies administration and follows Microsoft's recommended security practices.
-
-The following security groups were created:
-
-### Global Groups (GG)
+The following Global Security Groups were created:
 
 - GG_IT_Users
 - GG_HR_Users
@@ -173,7 +162,7 @@ The following security groups were created:
 - GG_Management_Users
 - GG_All_Staff
 
-### Domain Local Groups (DL)
+The following Domain Local Security Groups were also created in preparation for the next phase:
 
 - DL_IT_RW
 - DL_HR_RW
@@ -182,204 +171,121 @@ The following security groups were created:
 - DL_Management_RW
 - DL_All_Staff_RW
 
+At this stage, these groups have been created only.
+
+The implementation of Microsoft's AGDLP permission model and assignment of resource permissions will be completed during **Phase 06 – Enterprise File Server & AGDLP**.
+
 📸 **Paste Security Groups list here**
 
-*Figure 9 – Global and Domain Local security groups.*
-
----
-
-# Implementing AGDLP
-
-Microsoft recommends using the **AGDLP** model for assigning permissions within Active Directory.
-
-AGDLP stands for:
-
-- **A** – Accounts
-- **G** – Global Groups
-- **DL** – Domain Local Groups
-- **P** – Permissions
-
-Instead of assigning permissions directly to user accounts, users are placed into Global Security Groups.
-
-Those Global Security Groups are then nested inside Domain Local Groups which are assigned permissions to enterprise resources.
-
-This significantly reduces administrative overhead and provides a scalable access control model.
-
-The first implementation followed this structure:
-
-```text
-John Smith
-      │
-      ▼
-GG_IT_Users
-      │
-      ▼
-DL_IT_RW
-      │
-      ▼
-Enterprise Resource Permissions
-```
-
-📸 **Paste GG_IT_Users properties here**
-
-*Figure 10 – Global Security Group.*
-
-📸 **Paste DL_IT_RW properties here**
-
-*Figure 11 – Domain Local Security Group.*
-
-📸 **Paste GG_IT_Users nested inside DL_IT_RW here**
-
-*Figure 12 – AGDLP group nesting.*
-
-📸 **Paste John Smith Member Of tab here**
-
-*Figure 13 – John Smith assigned to GG_IT_Users.*
+*Figure 9 – Enterprise security groups.*
 
 ---
 
 # Validation
 
-The Active Directory administrative structure was validated by confirming the following:
+The Active Directory administrative structure was verified by confirming:
 
-- All Organizational Units were successfully created.
+- Organizational Units were successfully created.
 - The Organizational Unit hierarchy matched the planned enterprise design.
-- The **John Smith** domain user account was successfully created.
-- Global Security Groups were created without errors.
-- Domain Local Security Groups were created without errors.
-- Group nesting was configured according to the Microsoft AGDLP model.
-- John Smith was successfully assigned to the appropriate Global Security Group.
-- Active Directory replication completed successfully (single Domain Controller environment).
-
-The completed structure now provides a scalable administrative framework that supports future Group Policy deployment, delegated administration and enterprise resource permissions.
+- The John Smith domain user account was successfully created.
+- Global Security Groups were created successfully.
+- Domain Local Security Groups were created successfully.
+- Active Directory administration reflected the planned enterprise structure.
 
 📸 **Paste completed Active Directory structure here**
 
-*Figure 14 – Completed Active Directory administrative structure.*
+*Figure 10 – Completed Active Directory administrative structure.*
 
 ---
 
 # Enterprise Benefits
 
-Implementing a structured Active Directory hierarchy provides several operational and security benefits:
+Creating a structured Active Directory environment provides several operational benefits:
 
-- Simplifies administration of users and computers.
-- Enables targeted Group Policy deployment.
-- Supports delegated administration.
-- Reduces administrative overhead.
-- Improves scalability as the environment grows.
-- Simplifies permission management.
-- Reduces the risk of assigning permissions directly to user accounts.
-- Aligns with Microsoft Active Directory best practices.
+- Improved administration
+- Simplified identity management
+- Better Group Policy organisation
+- Easier delegation of administration
+- Improved scalability
+- Cleaner Active Directory structure
+- Simplified auditing
+- Easier onboarding and offboarding of users
 
-By implementing Organizational Units and AGDLP before assigning permissions, future changes can be made by modifying group memberships rather than individual resource permissions.
+These practices closely align with Microsoft recommendations for enterprise Active Directory deployments.
 
 ---
 
 # Security Considerations
 
-Active Directory is one of the highest-value targets within an enterprise environment.
+Identity management forms the foundation of enterprise security.
 
-Poorly organised Organizational Units or incorrectly assigned permissions can significantly increase the impact of a security breach.
+Maintaining a structured Organizational Unit hierarchy reduces administrative complexity while providing a consistent location for users, computers and security groups.
 
-Implementing AGDLP helps reduce these risks by separating identity management from permission assignment.
+Separating administrative accounts from standard users also reduces the likelihood of accidental privilege misuse and simplifies administrative auditing.
 
-Key security advantages include:
-
-- Reduced privilege creep.
-- Easier access reviews.
-- Simplified auditing.
-- Consistent permission assignments.
-- Faster user onboarding and offboarding.
-- Reduced likelihood of permission misconfiguration.
-
-This administrative structure provides a strong foundation for implementing least privilege across the environment.
+Establishing this structure before assigning permissions reduces the risk of inconsistent access control and supports future implementation of the principle of least privilege.
 
 ---
 
 # Lessons Learned
 
-This phase reinforced several key Active Directory administration concepts.
+This phase demonstrated the importance of designing Active Directory before implementing access control.
 
-Creating Organizational Units before deploying Group Policies provides a clean administrative structure and simplifies future management.
+Creating Organizational Units first provides a scalable administrative structure that simplifies future Group Policy deployment.
 
-Separating users, workstations and security groups into dedicated Organizational Units makes the environment significantly easier to administer than relying on the default Active Directory containers.
+Separating users, computers and security groups into dedicated Organizational Units results in a cleaner environment that more closely resembles production Active Directory deployments.
 
-Implementing Microsoft's AGDLP model demonstrated how enterprise organisations manage permissions at scale without assigning permissions directly to individual users.
-
-These concepts are fundamental to enterprise Windows administration and are widely used in production Active Directory environments.
+Creating security groups before assigning permissions also prepares the environment for Microsoft's recommended AGDLP access model, which will be implemented during the next phase.
 
 ---
 
 # Snapshot
 
-A VirtualBox snapshot was created after successfully completing the Active Directory administrative configuration.
+A VirtualBox snapshot was created after successfully completing the Active Directory administration phase.
 
-This restore point captures the environment prior to implementing enterprise file services and access permissions, allowing the lab to be quickly restored if future configuration changes introduce unexpected issues.
+This snapshot captures the environment before enterprise file services and permission management are introduced, providing a stable recovery point for future lab exercises.
 
 📸 **Paste VirtualBox snapshot here**
 
-*Figure 15 – VirtualBox snapshot after completing Phase 05.*
+*Figure 11 – VirtualBox snapshot after Phase 05.*
 
 ---
 
 # Next Phase
 
-The next phase focuses on implementing enterprise file services using the Active Directory structure created during this phase.
+The next phase focuses on implementing enterprise file services and Microsoft's AGDLP access control model.
 
 Topics include:
 
-- Creating enterprise file shares.
-- Configuring SMB share permissions.
-- Configuring NTFS permissions.
-- Applying AGDLP to resource access.
-- Validating effective permissions.
-- Testing user access using John Smith.
-- Preparing the environment for Group Policy deployment.
+- Creating enterprise file shares
+- Configuring SMB share permissions
+- Configuring NTFS permissions
+- Implementing AGDLP
+- Assigning resource permissions
+- Testing access using John Smith
+- Validating effective permissions
 
 ---
 
 # SOC Analyst Perspective
 
-Although Active Directory administration is traditionally a systems administration responsibility, it has significant relevance to Security Operations.
+Although Active Directory administration is typically associated with Windows administration, it is equally important within a Security Operations Centre (SOC).
 
-Identity is one of the primary attack surfaces in modern enterprise environments. Threat actors frequently attempt to escalate privileges by creating new accounts, modifying group memberships or abusing existing administrative groups.
+Identity-based attacks frequently target Active Directory through account creation, privilege escalation and group membership changes.
 
-Understanding how Active Directory is structured enables SOC analysts to quickly identify abnormal administrative activity and distinguish legitimate changes from malicious behaviour.
+Understanding how Active Directory is structured enables SOC analysts to recognise abnormal administrative activity and investigate identity-related alerts more effectively.
 
-Examples of suspicious Active Directory activity include:
+Examples of suspicious activity include:
 
-- Creation of unexpected user accounts.
-- Unauthorized Organizational Unit modifications.
-- Addition of users to privileged security groups.
-- Changes to nested group memberships.
-- Privilege escalation through administrative groups.
-- Unusual authentication activity from newly created accounts.
+- Unexpected user account creation
+- Unauthorized Organizational Unit modifications
+- Creation of unusual security groups
+- Unexpected changes to administrative accounts
+- Abnormal authentication behaviour
 
-Security tools such as Microsoft Defender for Endpoint, Microsoft Sentinel and Windows Security Event Logs generate telemetry whenever these administrative actions occur. Analysts who understand the normal Active Directory structure can investigate these events more efficiently and identify indicators of compromise earlier in the attack lifecycle.
+Security solutions such as Microsoft Defender for Endpoint, Microsoft Sentinel and Windows Security Event Logs generate telemetry whenever these actions occur.
 
-Building this administrative foundation not only supports future Windows administration tasks but also develops the practical knowledge required for Security Operations Centre (SOC) investigations involving identity, authentication and privilege escalation.
-
----
-
-# Screenshot Checklist
-
-| # | Screenshot | Purpose |
-|---|------------|---------|
-| 1 | Active Directory Users and Computers | ADUC management console |
-| 2 | Complete Organizational Unit hierarchy | Enterprise OU design |
-| 3 | _Administration OU | Administrative container |
-| 4 | People OU | User container |
-| 5 | Workstations OU | Computer container |
-| 6 | Groups OU | Security Groups container |
-| 7 | John Smith user account | Standard domain user |
-| 8 | John Smith Properties (General) | User configuration |
-| 9 | Security Groups list | Global and Domain Local groups |
-| 10 | GG_IT_Users properties | Global Security Group |
-| 11 | DL_IT_RW properties | Domain Local Security Group |
-| 12 | GG_IT_Users nested inside DL_IT_RW | AGDLP implementation |
-| 13 | John Smith Member Of tab | Group membership validation |
-| 14 | Final Active Directory structure | Validation |
-| 15 | VirtualBox snapshot | Phase completion |
+Developing a solid understanding of Active Directory administration improves an analyst's ability to investigate identity-based attacks and detect privilege escalation within enterprise environments.
 
 ---
+
