@@ -33,7 +33,8 @@ The objectives of this phase were to:
 |-----------|---------------|
 | Hypervisor | Oracle VirtualBox |
 | Operating System | Windows 10 Enterprise |
-| Computer Name | WIN10-01 |
+| Workstation Name | WIN10-01 |
+| Workstation IP Address | 192.168.10.20 |
 | Domain | corp.lab |
 | Domain Controller | DC01 |
 | Internal Network | 192.168.10.0/24 |
@@ -102,7 +103,7 @@ The workstation was assigned a static IPv4 configuration to ensure reliable comm
 
 | Setting | Value |
 |---------|-------|
-| IP Address | 192.168.10.x *(replace with your assigned address)* |
+| IP Address | 192.168.10.20 |
 | Subnet Mask | 255.255.255.0 |
 | Gateway | None |
 | Preferred DNS | 192.168.10.10 |
