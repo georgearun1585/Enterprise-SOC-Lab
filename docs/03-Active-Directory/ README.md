@@ -1,104 +1,337 @@
-# Active Directory Deployment
-
-## Project Overview
-
-This phase of the Enterprise SOC Lab focused on deploying the core identity infrastructure for the environment.
-
-A new Active Directory forest was created using Windows Server 2022. The server was promoted to the first Domain Controller within the new domain, providing centralised authentication, authorisation, DNS services, and directory management for all future domain-joined systems.
-
-This deployment forms the foundation of the enterprise environment that will be expanded throughout the remainder of the project.
+# Enterprise SOC Lab – Phase 03: Active Directory Deployment
 
 ---
 
-## Objectives
+# Project Overview
 
-- Deploy Windows Server 2022
-- Configure a static IP address
+This phase focused on deploying the core identity infrastructure for the Enterprise SOC Lab by installing Active Directory Domain Services (AD DS) and promoting Windows Server 2022 to the first Domain Controller.
+
+A new Active Directory forest named **corp.lab** was created, establishing the foundation for centralized authentication, authorization, DNS resolution, and directory services. The Domain Controller became the central management point for all future users, computers, security groups, and Group Policy Objects that will be deployed throughout the remainder of the project.
+
+Completing this phase transformed the environment from a standalone Windows Server into a fully functioning enterprise Active Directory domain.
+
+---
+
+# Objectives
+
+The objectives of this phase were to:
+
 - Install Active Directory Domain Services (AD DS)
 - Install the DNS Server role
 - Create a new Active Directory forest
-- Verify Domain Controller health
-- Establish a baseline snapshot before additional configuration
+- Promote the server to a Domain Controller
+- Configure the Domain Controller
+- Verify Active Directory functionality
+- Validate DNS installation
+- Confirm Domain Controller health
+- Create a baseline snapshot before further configuration
 
 ---
 
-## Environment
+# Environment
 
 | Component | Configuration |
 |----------|---------------|
 | Hypervisor | Oracle VirtualBox |
-| Operating System | Windows Server 2022 |
+| Operating System | Windows Server 2022 Standard |
 | Server Name | DC01 |
 | Domain Name | corp.lab |
 | NetBIOS Name | CORP |
 | Domain Role | Domain Controller |
-| DNS | Installed |
 | Active Directory | Installed |
+| DNS Server | Installed |
 
 ---
 
-## Network Configuration
+# Network Configuration
+
+The Domain Controller retained the static IP address configured during Phase 02.
 
 | Setting | Value |
 |---------|-------|
 | Internal IP Address | 192.168.10.10 |
 | Subnet Mask | 255.255.255.0 |
-| DNS Server | Local Domain Controller |
+| Preferred DNS | 192.168.10.10 |
 | Internal Network | VirtualBox Internal Network |
+
+📸 **Paste IPv4 Configuration screenshot here**
+
+*Figure 1 – Static IPv4 configuration assigned to the Domain Controller.*
 
 ---
 
-## Validation
+# Installing Active Directory Domain Services
 
-The deployment was validated using Microsoft's built-in diagnostic tools.
+Active Directory Domain Services and the DNS Server role were installed using the **Add Roles and Features Wizard** within Server Manager.
 
-Health checks performed included:
+The installation also included the required management tools, allowing administration of Active Directory following server promotion.
+
+📸 **Paste Add Roles and Features Wizard screenshot here**
+
+*Figure 2 – Installing the Active Directory Domain Services and DNS Server roles.*
+
+---
+
+# Installing Required Server Roles
+
+The **Active Directory Domain Services** and **DNS Server** roles were selected for installation.
+
+DNS is a critical dependency of Active Directory and provides domain name resolution for all domain-joined systems.
+
+📸 **Paste Server Roles Selection screenshot here**
+
+*Figure 3 – Active Directory Domain Services and DNS Server selected for installation.*
+
+---
+
+# Installation Complete
+
+After the installation completed successfully, Server Manager displayed the notification indicating that post-deployment configuration was required.
+
+This notification allows the server to be promoted to a Domain Controller.
+
+📸 **Paste Installation Complete screenshot here**
+
+*Figure 4 – AD DS installation completed successfully.*
+
+---
+
+# Promoting the Server to a Domain Controller
+
+The post-deployment configuration wizard was launched from Server Manager.
+
+A new Active Directory forest was created using the domain name:
+
+**corp.lab**
+
+This server became the first Domain Controller within the forest.
+
+📸 **Paste Deployment Configuration screenshot here**
+
+*Figure 5 – Creating the new Active Directory forest.*
+
+---
+
+# Domain Controller Configuration
+
+The Domain Controller Options page was configured with:
+
+- Forest Functional Level
+- Domain Functional Level
+- DNS Server
+- Global Catalog
+- Directory Services Restore Mode (DSRM) password
+
+Since this was the first Domain Controller within the forest, no Read Only Domain Controller (RODC) options were required.
+
+📸 **Paste Domain Controller Options screenshot here**
+
+*Figure 6 – Domain Controller configuration options.*
+
+---
+
+# DNS Configuration
+
+A delegation warning was displayed because no existing parent DNS infrastructure existed.
+
+This warning is expected when creating a brand-new Active Directory forest in an isolated lab environment and does not affect functionality.
+
+📸 **Paste DNS Options screenshot here**
+
+*Figure 7 – DNS delegation warning during forest creation.*
+
+---
+
+# NetBIOS Configuration
+
+Active Directory automatically generated the NetBIOS name:
+
+**CORP**
+
+This short name is used by legacy authentication protocols and remains visible during user logon and administrative tasks.
+
+📸 **Paste NetBIOS Name screenshot here**
+
+*Figure 8 – NetBIOS name automatically configured as CORP.*
+
+---
+
+# Prerequisites Check
+
+Before promoting the server, Microsoft's prerequisite validation confirmed that all required services and configuration settings were present.
+
+Although several informational warnings were displayed, no blocking errors prevented promotion.
+
+📸 **Paste Prerequisites Check screenshot here**
+
+*Figure 9 – Active Directory prerequisite validation completed successfully.*
+
+---
+
+# Domain Controller Promotion
+
+After validation completed successfully, Windows promoted the server to a Domain Controller.
+
+During promotion, the following tasks were completed automatically:
+
+- Active Directory database creation
+- SYSVOL creation
+- NETLOGON share creation
+- Kerberos configuration
+- DNS configuration
+- Forest creation
+- Domain creation
+
+The server restarted automatically to complete the promotion process.
+
+📸 **Paste Promotion Complete / Restart Required screenshot here**
+
+*Figure 10 – Domain Controller promotion completed successfully.*
+
+---
+
+# First Domain Login
+
+Following the restart, the login screen reflected the newly created domain.
+
+The Administrator account now authenticated against:
+
+**CORP\Administrator**
+
+This confirmed that Active Directory was operational.
+
+📸 **Paste CORP\\Administrator login screenshot here**
+
+*Figure 11 – First successful logon to the newly promoted Domain Controller.*
+
+---
+
+# Server Manager Verification
+
+After logging in, Server Manager confirmed that the server was operating as a Domain Controller.
+
+The Active Directory Domain Services and DNS Server roles were successfully installed and available for administration.
+
+📸 **Paste Server Manager screenshot here**
+
+*Figure 12 – Server Manager showing the installed server roles.*
+
+---
+
+# Active Directory Verification
+
+Active Directory Users and Computers was opened to verify successful forest creation.
+
+The **corp.lab** domain was present and ready for creation of users, computers, Organizational Units, and security groups.
+
+📸 **Paste Active Directory Users and Computers screenshot here**
+
+*Figure 13 – Newly created corp.lab Active Directory domain.*
+
+---
+
+# DNS Verification
+
+DNS Manager confirmed creation of the Forward Lookup Zone for **corp.lab** together with the required Active Directory service records.
+
+These records allow domain-joined computers to locate Domain Controllers and authenticate successfully.
+
+📸 **Paste DNS Manager screenshot here**
+
+*Figure 14 – DNS successfully configured for the corp.lab domain.*
+
+---
+
+# Domain Controller Health Validation
+
+The health of the Domain Controller was verified using Microsoft's built-in diagnostic tools.
+
+Validation included:
 
 - Domain Controller advertising
 - Active Directory connectivity
+- DNS registration
 - SYSVOL availability
-- NETLOGON share
+- NETLOGON availability
 - RID Manager
-- Replication status
-- Service health
+- Replication health
+- Service status
 
-The environment successfully passed the primary health validation checks required for continued deployment.
+The environment successfully passed all primary health checks required for continued deployment.
 
----
+📸 **Paste dcdiag successful results screenshot here**
 
-## Snapshot
-
-A VirtualBox snapshot was created immediately following successful validation of the Domain Controller.
-
-This snapshot represents the baseline state of the Active Directory environment before users, organisational units, Group Policy Objects, or client workstations are introduced.
+*Figure 15 – Domain Controller health validation using dcdiag.*
 
 ---
 
-## Next Phase
+# SYSVOL and NETLOGON Verification
 
-The next stage of the project will focus on:
+The required Active Directory shares were verified using the **net share** command.
 
-- Active Directory organisational design
-- Organisational Units (OUs)
-- User accounts
-- Security groups
-- Domain administration
+The presence of both **SYSVOL** and **NETLOGON** confirmed that Active Directory replication and authentication resources had been created successfully.
+
+📸 **Paste net share screenshot here**
+
+*Figure 16 – Verification of SYSVOL and NETLOGON shares.*
+
+---
+
+# Validation
+
+The deployment was validated by confirming:
+
+- Active Directory Domain Services installed successfully
+- DNS Server installed successfully
+- New Active Directory forest created
+- Domain Controller promotion completed
+- Server restarted successfully
+- CORP domain available
+- corp.lab Active Directory domain accessible
+- DNS Forward Lookup Zone created
+- Domain Controller health checks passed
+- SYSVOL and NETLOGON shares created successfully
+
+The environment successfully completed all validation checks and was ready for enterprise identity administration.
+
+---
+
+# Snapshot
+
+A VirtualBox snapshot was created immediately after successful validation of the Domain Controller.
+
+This snapshot represents the baseline state of the Active Directory environment before Organizational Units, users, security groups, Group Policy Objects, and domain-joined workstations are introduced.
+
+---
+
+# Next Phase
+
+The next stage of the project focuses on:
+
+- Windows 10 deployment
 - Windows 10 domain join
+- Domain authentication
+- Kerberos validation
+- Preparing enterprise endpoints for centralized management
 
-- ---
+---
 
-## SOC Analyst Perspective
+# SOC Analyst Perspective
 
-Although this phase focused on infrastructure deployment, several security-relevant events occurred during the promotion of the Domain Controller.
+Although this phase focused on infrastructure deployment, it generated numerous security-relevant events that are routinely monitored within enterprise environments.
 
 Key activities included:
 
-- Installation of Active Directory Domain Services (AD DS)
+- Active Directory Domain Services installation
+- DNS Server installation
 - Creation of a new Active Directory forest
-- DNS service installation and configuration
+- Domain Controller promotion
+- Active Directory database (NTDS.dit) creation
 - SYSVOL and NETLOGON share creation
 - Kerberos Key Distribution Center (KDC) initialization
-- Active Directory database (NTDS.dit) creation
 - Domain Controller advertisement
+- DNS service registration
 
-From a defensive security perspective, these activities generate telemetry that can be observed through Windows Event Logs, Microsoft Defender for Endpoint, Microsoft Sentinel, and other SIEM platforms. Understanding normal deployment behaviour provides valuable context when investigating suspicious activity involving Domain Controllers.
+These activities generate telemetry within Windows Event Logs, Microsoft Defender for Endpoint, Microsoft Defender XDR, and Microsoft Sentinel.
+
+Understanding the normal sequence of events during Domain Controller deployment enables SOC analysts to distinguish legitimate administrative activity from malicious behaviour such as unauthorized Domain Controller promotion, rogue Active Directory deployments, privilege escalation, or attempts to compromise enterprise identity infrastructure.
