@@ -4,9 +4,8 @@ Three assigned-membership security groups were created to represent enterprise d
 
 | Group | Type | Membership |
 |---|---|---|
-| `SG-NZ-IT-Users` | Security | Assigned | <img width="1838" height="550" alt="group1" src="https://github.com/user-attachments/assets/32527f66-075a-42cc-a64f-7cc63a6ca9d1" />
-
-
+| `SG-NZ-IT-Users` | Security | Assigned |
+<img width="1838" height="550" alt="group1" src="https://github.com/user-attachments/assets/32527f66-075a-42cc-a64f-7cc63a6ca9d1" />
 | `SG-NZ-Finance-Users` | Security | Assigned |<img width="1544" height="268" alt="group2" src="https://github.com/user-attachments/assets/505e8144-bb54-416b-9b9d-4163b44d6774" />
 
 
