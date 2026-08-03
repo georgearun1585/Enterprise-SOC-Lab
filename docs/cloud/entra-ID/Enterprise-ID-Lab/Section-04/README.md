@@ -5,7 +5,8 @@ Alex Morgan was initially assigned the Helpdesk Administrator role.
 
 This was corrected by removing the role from Alex's daily-use account and creating a separate administrative identity:
 
-<img width="1714" height="741" alt="Remove-alexnmorgan-from-ITGroup" src="https://github.com/user-attachments/assets/c4eeb559-7855-4721-bf3e-a1434d2e6240" />
+<img width="1588" height="466" alt="removed-assignedrole-alexmorgan" src="https://github.com/user-attachments/assets/a9e6ace8-4159-449b-b104-cea38e43dd33" />
+
 
 ```text
 helpdesk.admin@EKITS811.onmicrosoft.com
