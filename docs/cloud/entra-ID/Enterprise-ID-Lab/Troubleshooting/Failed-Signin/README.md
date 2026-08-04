@@ -1,4 +1,4 @@
-## Section 8 — Failed Sign-In Investigation
+## Failed Sign-In Investigation
 
 A failed sign-in was generated using an incorrect password.
 
