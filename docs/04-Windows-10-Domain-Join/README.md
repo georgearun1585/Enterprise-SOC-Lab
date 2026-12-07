@@ -48,7 +48,8 @@ Windows 10 Enterprise was installed as the first client workstation within the E
 
 Following installation, the Out-of-Box Experience (OOBE) was completed before configuring networking and preparing the workstation for domain integration.
 
-> **📸 Paste Windows 10 Desktop screenshot here**
+> <img width="1021" height="841" alt="Windows 10 Desktop" src="https://github.com/user-attachments/assets/621b5c2e-d370-423b-9e56-3db112954e72" />
+
 
 *Figure 1 – Windows 10 Enterprise successfully installed and ready for enterprise configuration.*
 
@@ -60,7 +61,8 @@ The workstation was renamed **WIN10-01** in accordance with the enterprise namin
 
 Using consistent workstation naming improves administration, inventory management and simplifies security investigations across enterprise environments.
 
-> **📸 Paste Computer Name (WIN10-01) screenshot here**
+> <img width="1022" height="846" alt="Computer Name (WIN10-01)" src="https://github.com/user-attachments/assets/390594ff-d483-4a70-bb04-10e0491cf918" />
+
 
 *Figure 2 – Workstation renamed to WIN10-01 following the enterprise naming convention.*
 
@@ -79,7 +81,8 @@ The workstation was configured with:
   - NAT Network
   - Internal Network
 
-> **📸 Paste WIN10-01 Hardware Settings screenshot here**
+> <img width="849" height="669" alt="VirtualBox Hardware Settings (WIN10-01)" src="https://github.com/user-attachments/assets/e8b04a46-b1f8-452d-a3a6-81cff820579e" />
+
 
 *Figure 3 – VirtualBox hardware configuration assigned to the Windows 10 workstation.*
 
