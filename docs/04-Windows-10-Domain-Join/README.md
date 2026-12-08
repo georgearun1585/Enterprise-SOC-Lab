@@ -94,7 +94,8 @@ The workstation was configured with both a NAT adapter and an Internal Network a
 
 The Internal Network adapter was assigned a static IPv4 address and configured to use the Domain Controller as its preferred DNS server, allowing the workstation to locate Active Directory services.
 
-> **📸 Paste Network Adapter Configuration screenshot here**
+> <img width="841" height="664" alt="Network Adapter Configuration" src="https://github.com/user-attachments/assets/c74e8de5-5d91-43e7-babc-e90775aa6b56" />
+
 
 *Figure 4 – Windows 10 configured with NAT and Internal Network adapters.*
 
@@ -111,7 +112,8 @@ The workstation was assigned a static IPv4 configuration to ensure reliable comm
 | Gateway | None |
 | Preferred DNS | 192.168.10.10 |
 
-> **📸 Paste IPv4 Configuration screenshot here**
+> <img width="1024" height="770" alt="Static IPv4 Configuration " src="https://github.com/user-attachments/assets/878210d2-e67f-4ad0-b6cf-02c4e6dbe293" />
+ 
 
 *Figure 5 – Static IPv4 configuration assigned to the workstation.*
 
@@ -129,7 +131,8 @@ Recommended verification commands included:
 - `ping corp.lab`
 - `nslookup corp.lab`
 
-> **📸 Paste ping/nslookup verification screenshot here**
+> <img width="1024" height="774" alt="Ping  nslookup verification" src="https://github.com/user-attachments/assets/c4cef0f5-f68c-467d-a578-f82b2ea9c3fc" />
+
 
 *Figure 6 – Successful communication between WIN10-01 and DC01.*
 
@@ -141,7 +144,8 @@ After verifying network connectivity, the workstation was joined to the **corp.l
 
 The workstation was restarted to complete the domain join process.
 
-> **📸 Paste Join Domain screenshot here**
+> <img width="1024" height="780" alt="Domain Join confirmation" src="https://github.com/user-attachments/assets/126ab1a9-ccd8-419d-9542-3551008bc4da" />
+
 
 *Figure 7 – WIN10-01 successfully joined to the corp.lab domain.*
 
