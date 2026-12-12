@@ -157,7 +157,9 @@ Following the restart, the workstation appeared within the Active Directory **Co
 
 This prepares the workstation for future Group Policy deployment and centralized administration.
 
-> **📸 Paste Active Directory Users and Computers screenshot here**
+> <img width="836" height="1058" alt="WIN10-01 visible in Active Directory Users and Computers moved to Workstation" src="https://github.com/user-attachments/assets/0c45e98a-d309-4efb-b59b-dc09379f5ed2" />
+<img width="1041" height="985" alt="WIN10-01 visible in Active Directory Users and Computers" src="https://github.com/user-attachments/assets/179bf044-e7c1-48bc-8efa-032bd0647dca" />
+
 
 *Figure 8 – WIN10-01 visible within Active Directory.*
 
@@ -169,7 +171,8 @@ The workstation was tested by signing in using a domain user account.
 
 Successful authentication confirmed communication with the Domain Controller and proper Active Directory integration.
 
-> **📸 Paste Domain Login screenshot here**
+> <img width="1028" height="773" alt="Domain User Login" src="https://github.com/user-attachments/assets/a051fc03-607b-4383-8c01-618412c88bde" />
+
 
 *Figure 9 – Successful domain user logon.*
 
@@ -181,7 +184,8 @@ Kerberos tickets were verified using the `klist` command.
 
 The presence of a valid Ticket Granting Ticket (TGT) confirmed that Kerberos authentication was functioning correctly following the domain join.
 
-> **📸 Paste klist screenshot here**
+> <img width="1027" height="772" alt="Kerberos `klist` output" src="https://github.com/user-attachments/assets/20a6d255-d91d-40d7-bd4f-9af2e3981f17" />
+
 
 *Figure 10 – Kerberos Ticket Granting Ticket successfully issued after domain authentication.*
 
