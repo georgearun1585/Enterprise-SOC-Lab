@@ -157,8 +157,9 @@ Following the restart, the workstation appeared within the Active Directory **Co
 
 This prepares the workstation for future Group Policy deployment and centralized administration.
 
-> <img width="836" height="1058" alt="WIN10-01 visible in Active Directory Users and Computers moved to Workstation" src="https://github.com/user-attachments/assets/0c45e98a-d309-4efb-b59b-dc09379f5ed2" />
-<img width="1041" height="985" alt="WIN10-01 visible in Active Directory Users and Computers" src="https://github.com/user-attachments/assets/179bf044-e7c1-48bc-8efa-032bd0647dca" />
+> <img width="1041" height="985" alt="WIN10-01 visible in Active Directory Users and Computers" src="https://github.com/user-attachments/assets/206cc2ba-644a-43a3-bb28-0579c0b531ee" />
+<img width="836" height="1058" alt="WIN10-01 visible in Active Directory Users and Computers moved to Workstation" src="https://github.com/user-attachments/assets/adbc9963-95fb-4787-a0b1-f8c70409d672" />
+
 
 
 *Figure 8 – WIN10-01 visible within Active Directory.*
