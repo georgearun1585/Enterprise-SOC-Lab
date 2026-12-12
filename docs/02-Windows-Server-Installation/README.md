@@ -47,7 +47,8 @@ Windows Server 2022 Standard was installed as the first server within the Enterp
 
 Following installation, the Out-of-Box Experience (OOBE) was completed and the local Administrator account was configured before beginning post-installation tasks.
 
-> **📸 Paste Windows Server 2022 Desktop screenshot here**
+> <img width="1918" height="1080" alt="DC01 login page after installation" src="https://github.com/user-attachments/assets/6df3e891-b356-45b0-942e-e011f08a6d14" />
+
 
 *Figure 1 – Windows Server 2022 successfully installed and ready for initial configuration.*
 
@@ -59,7 +60,8 @@ After installation, the server was renamed to **DC01** in accordance with the en
 
 Using consistent hostnames simplifies administration, inventory management and security investigations within enterprise environments.
 
-> **📸 Paste Computer Name (DC01) screenshot here**
+> <img width="1914" height="981" alt="03  Computer Name changed to DC01" src="https://github.com/user-attachments/assets/e3417264-f91b-486a-a9d9-a20ca8b3fa42" />
+
 
 *Figure 2 – Server renamed to DC01 following the enterprise naming standard.*
 
@@ -78,7 +80,8 @@ The server was configured with:
   - NAT Network
   - Internal Network
 
-*(Paste your DC01 Hardware Settings screenshot here.)*
+<img width="1053" height="719" alt="image" src="https://github.com/user-attachments/assets/8b82f6af-21da-4120-8bcd-8f277f7167a7" />
+
 
 *Figure 3 – VirtualBox configuration assigned to the Windows Server 2022 virtual machine.*
 
@@ -92,7 +95,8 @@ The first adapter uses the VirtualBox NAT Network, providing internet connectivi
 
 The second adapter uses an isolated Internal Network that will later support Active Directory authentication, DNS services and communication with domain-joined client systems.
 
-> **📸 Paste Network Adapter Configuration screenshot here**
+> <img width="1918" height="976" alt="05  Network Adapter Configuration (NAT + Internal Network)" src="https://github.com/user-attachments/assets/06cc4815-b640-4ba6-a0cb-75c026bedd5b" />
+
 
 *Figure 4 – Windows Server configured with separate NAT and Internal Network adapters.*
 
@@ -111,7 +115,8 @@ Configuration:
 | Gateway | None |
 | Preferred DNS | 192.168.10.10 *(configured after DNS installation)* |
 
-> **📸 Paste IPv4 Configuration screenshot here**
+> <img width="1921" height="975" alt="06  Static IPv4 Configuration (Internal Adapter)" src="https://github.com/user-attachments/assets/10901da7-f10b-4730-8c49-31ab0265e1bb" />
+
 
 *Figure 5 – Static IPv4 configuration assigned to the Internal Network adapter.*
 
@@ -123,7 +128,8 @@ Following network configuration, connectivity was verified to ensure both networ
 
 The NAT adapter provided outbound internet access while the Internal Network adapter was prepared for enterprise communication between domain-joined systems.
 
-> **📸 Paste ipconfig /all screenshot here**
+> <img width="1925" height="973" alt="07 ipconfig all output" src="https://github.com/user-attachments/assets/6d07c922-9ff7-44f0-96c0-cae0b159900a" />
+
 
 *Figure 6 – Verification of network adapter configuration using ipconfig /all.*
 
