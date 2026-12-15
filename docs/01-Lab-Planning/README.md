@@ -174,7 +174,8 @@ A consistent naming convention was established before deployment to simplify adm
 | Client Workstation | WIN10-01 |
 | Domain | corp.lab |
 
-![Naming Convention](Screenshots/planned-hostnames-table.png)
+
+<img width="2400" height="1706" alt="planned-hostnames-table" src="https://github.com/user-attachments/assets/418a6925-3383-42df-8ca5-7688e059c5fe" />
 
 *Figure 10 – Planned naming convention for enterprise systems.*
 
@@ -195,7 +196,8 @@ The planned environment includes:
 - Microsoft Defender for Endpoint
 - Microsoft Sentinel
 
-![Enterprise Architecture](Screenshots/enterprise-network-diagram.png)
+
+<img width="3000" height="1800" alt="enterprise-network-diagram" src="https://github.com/user-attachments/assets/a71a7e99-374b-4955-a0c0-a85c26ab294e" />
 
 *Figure 11 – Planned Enterprise SOC Lab network architecture.*
 
