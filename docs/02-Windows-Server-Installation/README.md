@@ -141,7 +141,7 @@ Before installing any server roles, Windows Update was used to install all avail
 
 Applying the latest updates establishes a secure baseline by reducing known vulnerabilities and ensuring compatibility with future Windows Server roles and features.
 
-> **📸 Paste Windows Update screenshot here**
+> <img width="1923" height="987" alt="08  Windows Update showing system fully updated" src="https://github.com/user-attachments/assets/52888361-76fe-40be-9a38-ebd898f90cd9" />
 
 *Figure 7 – Windows Server fully updated before Active Directory deployment.*
 
@@ -151,7 +151,8 @@ Applying the latest updates establishes a secure baseline by reducing known vuln
 
 Server Manager was reviewed after completing the initial configuration to verify the operating system was functioning normally and ready for role installation.
 
-> **📸 Paste Server Manager screenshot here**
+> <img width="1919" height="977" alt="Server Manager Dashboard" src="https://github.com/user-attachments/assets/987074fc-139d-44a9-b739-1c4cc252fe7d" />
+
 
 *Figure 8 – Server Manager showing the server in a healthy post-installation state.*
 
@@ -163,7 +164,8 @@ After completing all baseline configuration tasks, the server was restarted to c
 
 The operating system booted normally, networking remained operational and the server was ready for Active Directory Domain Services installation.
 
-> **📸 Paste Successful Restart screenshot here**
+> <img width="1911" height="973" alt="image" src="https://github.com/user-attachments/assets/67318280-4ef4-42d4-a94e-4b1530656cf7" />
+
 
 *Figure 9 – Windows Server successfully restarted following baseline configuration.*
 
