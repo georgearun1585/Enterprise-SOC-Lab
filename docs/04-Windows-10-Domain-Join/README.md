@@ -131,7 +131,8 @@ Recommended verification commands included:
 - `ping corp.lab`
 - `nslookup corp.lab`
 
-> <img width="1024" height="774" alt="Ping  nslookup verification" src="https://github.com/user-attachments/assets/c4cef0f5-f68c-467d-a578-f82b2ea9c3fc" />
+><img width="1017" height="771" alt="Ping  nslookup verification" src="https://github.com/user-attachments/assets/3fec4ece-729d-4364-85c3-7b057395ec9f" />
+
 
 
 *Figure 6 – Successful communication between WIN10-01 and DC01.*
