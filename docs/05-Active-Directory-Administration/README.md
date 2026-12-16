@@ -206,6 +206,29 @@ Separating administrative accounts from standard users also reduces the likeliho
 Establishing this structure before assigning permissions reduces the risk of inconsistent access control and supports future implementation of the principle of least privilege.
 
 ---
+# Troubleshooting
+
+## Issue – Unable to delete a duplicate Organizational Unit
+
+**Symptom:** A duplicate **Groups** OU had been created inside **People**. Attempting to delete it returned:
+
+> *"You do not have sufficient privileges to delete Groups, or this object is protected from accidental deletion."*
+
+<img width="1271" height="399" alt="AD accidental deletion protection in action" src="https://github.com/user-attachments/assets/8d046618-0148-425c-943a-048e944b8764" />
+
+*Figure 7 – Deletion blocked by accidental deletion protection.*
+
+**Root cause:** OUs created in ADUC are **protected from accidental deletion** by default. This is a safety feature, not a permissions problem.
+
+**Fix:**
+1. Confirmed the duplicate OU was empty (security groups are stored in the root **Groups** OU).
+2. Enabled **View → Advanced Features** in ADUC.
+3. Opened the OU's **Properties → Object** tab and cleared **Protect object from accidental deletion**.
+4. Deleted the empty OU and disabled Advanced Features again.
+
+**Verification:** The OU hierarchy now contains a single **Groups** OU at the domain root (see Figure 2).
+
+**Lesson:** Accidental deletion protection prevents an administrator from wiping out an entire OU, including every user and computer inside it, with one click. Always confirm an OU is empty before removing the protection.
 
 # Lessons Learned
 
@@ -227,7 +250,7 @@ This snapshot captures the environment before enterprise file services and permi
 
 <img width="1922" height="642" alt="Snapshot list DC01" src="https://github.com/user-attachments/assets/43d23dca-61b9-4425-a868-891e06d255ae" />
 
-*Figure 7 – VirtualBox snapshot after Phase 05.*
+*Figure 8 – VirtualBox snapshot after Phase 05.*
 
 ---
 
