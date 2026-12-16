@@ -124,9 +124,9 @@ The Domain Controller Options page was configured with:
 
 Since this was the first Domain Controller within the forest, no Read Only Domain Controller (RODC) options were required.
 
-📸 **Paste Domain Controller Options screenshot here**
+<img width="3439" height="1402" alt="4,5,6 8 Install complete New forest DC options" src="https://github.com/user-attachments/assets/94113fe1-f7f8-4049-88c2-d1adfbfe60e8" />
 
-*Figure 6 – Domain Controller configuration options.*
+*Figure 4 – Domain Controller configuration options.*
 
 ---
 
@@ -138,7 +138,7 @@ This warning is expected when creating a brand-new Active Directory forest in an
 
 📸 **Paste DNS Options screenshot here**
 
-*Figure 7 – DNS delegation warning during forest creation.*
+*Figure 5 – DNS delegation warning during forest creation.*
 
 ---
 
@@ -150,9 +150,9 @@ Active Directory automatically generated the NetBIOS name:
 
 This short name is used by legacy authentication protocols and remains visible during user logon and administrative tasks.
 
-📸 **Paste NetBIOS Name screenshot here**
+<img width="3434" height="1413" alt="8 NetBIOS name" src="https://github.com/user-attachments/assets/f2dad309-8794-4fe3-a929-cbfc163b161b" />
 
-*Figure 8 – NetBIOS name automatically configured as CORP.*
+*Figure 6 – NetBIOS name automatically configured as CORP.*
 
 ---
 
@@ -164,7 +164,7 @@ Although several informational warnings were displayed, no blocking errors preve
 
 📸 **Paste Prerequisites Check screenshot here**
 
-*Figure 9 – Active Directory prerequisite validation completed successfully.*
+*Figure 7 – Active Directory prerequisite validation completed successfully.*
 
 ---
 
@@ -186,7 +186,7 @@ The server restarted automatically to complete the promotion process.
 
 📸 **Paste Promotion Complete / Restart Required screenshot here**
 
-*Figure 10 – Domain Controller promotion completed successfully.*
+*Figure 8 – Domain Controller promotion completed successfully.*
 
 ---
 
@@ -200,9 +200,9 @@ The Administrator account now authenticated against:
 
 This confirmed that Active Directory was operational.
 
-📸 **Paste CORP\\Administrator login screenshot here**
+<img width="1918" height="1080" alt="11 CORP Administrator logon" src="https://github.com/user-attachments/assets/6ecc524e-dde2-4090-bb45-9811348cb7d2" />
 
-*Figure 11 – First successful logon to the newly promoted Domain Controller.*
+*Figure 9 – First successful logon to the newly promoted Domain Controller.*
 
 ---
 
@@ -212,9 +212,9 @@ After logging in, Server Manager confirmed that the server was operating as a Do
 
 The Active Directory Domain Services and DNS Server roles were successfully installed and available for administration.
 
-📸 **Paste Server Manager screenshot here**
+<img width="1019" height="726" alt="12 ServerManager Dashboard  after AD DS" src="https://github.com/user-attachments/assets/f8436d75-646e-456e-9786-676dd4d383bb" />
 
-*Figure 12 – Server Manager showing the installed server roles.*
+*Figure 10 – Server Manager showing the installed server roles.*
 
 ---
 
@@ -224,9 +224,9 @@ Active Directory Users and Computers was opened to verify successful forest crea
 
 The **corp.lab** domain was present and ready for creation of users, computers, Organizational Units, and security groups.
 
-📸 **Paste Active Directory Users and Computers screenshot here**
+<img width="1094" height="666" alt="13 AD users and computers 1" src="https://github.com/user-attachments/assets/976e164c-eabc-4718-a5f3-5edfa2c2b7c6" />
 
-*Figure 13 – Newly created corp.lab Active Directory domain.*
+*Figure 11 – Newly created corp.lab Active Directory domain.*
 
 ---
 
@@ -236,9 +236,9 @@ DNS Manager confirmed creation of the Forward Lookup Zone for **corp.lab** toget
 
 These records allow domain-joined computers to locate Domain Controllers and authenticate successfully.
 
-📸 **Paste DNS Manager screenshot here**
+<img width="3440" height="1440" alt="14 DNS Manager" src="https://github.com/user-attachments/assets/7bc8ec50-ebc8-43e5-8534-6b0f03406229" />
 
-*Figure 14 – DNS successfully configured for the corp.lab domain.*
+*Figure 12 – DNS successfully configured for the corp.lab domain.*
 
 ---
 
@@ -259,9 +259,9 @@ Validation included:
 
 The environment successfully passed all primary health checks required for continued deployment.
 
-📸 **Paste dcdiag successful results screenshot here**
+<img width="3439" height="1440" alt="15 DCdiag" src="https://github.com/user-attachments/assets/40ba5ea7-aedb-410d-b89b-c7a7dda6bc8e" />
 
-*Figure 15 – Domain Controller health validation using dcdiag.*
+*Figure 13 – Domain Controller health validation using dcdiag.*
 
 ---
 
@@ -271,9 +271,9 @@ The required Active Directory shares were verified using the **net share** comma
 
 The presence of both **SYSVOL** and **NETLOGON** confirmed that Active Directory replication and authentication resources had been created successfully.
 
-📸 **Paste net share screenshot here**
+<img width="3431" height="1440" alt="16 Netshare on DC01" src="https://github.com/user-attachments/assets/53f45de6-bcd5-44fd-9d9f-7742f33680ce" />
 
-*Figure 16 – Verification of SYSVOL and NETLOGON shares.*
+*Figure 14 – Verification of SYSVOL and NETLOGON shares.*
 
 ---
 
