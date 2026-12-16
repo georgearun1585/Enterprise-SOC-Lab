@@ -54,7 +54,8 @@ C:\Shares\IT
 
 This folder became the protected enterprise resource used throughout the remainder of the lab.
 
-📸 **Paste Server Manager Shares view here**
+<img width="2184" height="1012" alt="Server Manager Shares view" src="https://github.com/user-attachments/assets/3b78aa97-5c4e-4c2e-bf08-0a8ace8d7c4b" />
+
 
 *Figure 1 – Server Manager showing enterprise file shares.*
 
@@ -66,7 +67,8 @@ The New Share Wizard was used to publish the folder as an SMB share.
 
 Publishing the folder allows authenticated users to access the resource across the network while still allowing Windows to enforce Share and NTFS permissions independently.
 
-📸 **Paste New Share Wizard (Specify Permissions) here**
+ <img width="1631" height="802" alt="Server Man specify permissions" src="https://github.com/user-attachments/assets/505326e7-085e-492a-8410-2b30828d9b8c" />
+
 
 *Figure 2 – Creating the SMB share.*
 
@@ -80,7 +82,7 @@ For simplicity and to align with Microsoft's recommended practice, the Share Per
 
 This approach simplifies administration while allowing NTFS permissions to provide granular security.
 
-📸 **Paste Share Permissions screenshot here**
+<img width="1403" height="887" alt="AD Check Permission for folder share" src="https://github.com/user-attachments/assets/bcd1068a-3952-4741-aa9a-9d0d8c43bbc0" />
 
 *Figure 3 – SMB Share permissions.*
 
@@ -92,7 +94,7 @@ NTFS permissions provide the primary layer of authorization within Windows.
 
 The Security tab was used to review the default permissions before implementing the organization's access model.
 
-📸 **Paste NTFS Security tab here**
+<img width="1052" height="616" alt="Server Man checking permissions" src="https://github.com/user-attachments/assets/2659b838-7508-4b74-8cdb-ee2fe837b33f" />
 
 *Figure 4 – Initial NTFS permissions.*
 
@@ -104,7 +106,8 @@ Advanced Security Settings were reviewed to understand inherited permissions bef
 
 This view provides visibility into inherited permissions, ownership and effective security entries.
 
-📸 **Paste Advanced Security Settings here**
+<img width="1052" height="616" alt="Server Man checking permissions" src="https://github.com/user-attachments/assets/c01ae35d-9068-40da-a29a-76cc69d48dc9" />
+
 
 *Figure 5 – Advanced Security Settings.*
 
@@ -118,11 +121,11 @@ Inheritance was disabled and the inherited Access Control Entries (ACEs) were co
 
 This process provides tighter administrative control over access to the folder.
 
-📸 **Paste Disable Inheritance dialog here**
+<img width="789" height="544" alt="Disabling Inheritance permissions" src="https://github.com/user-attachments/assets/24fa14ee-d52e-47e3-9a30-a41226b2b1e9" />
 
 *Figure 6 – Disabling NTFS inheritance.*
 
-📸 **Paste Removing Users permission screenshot here**
+<img width="884" height="741" alt="Deleting Users from permission list" src="https://github.com/user-attachments/assets/7166275f-8f3c-43ff-962d-91ee8c69232d" />
 
 *Figure 7 – Removing unnecessary inherited permissions.*
 
@@ -151,7 +154,7 @@ C:\Shares\IT
 
 This approach separates identity management from resource authorization, making permissions significantly easier to manage as the environment grows.
 
-📸 **Paste DL_IT_RW Members tab here**
+<img width="663" height="570" alt="Checking Domain Local resource properties" src="https://github.com/user-attachments/assets/78661554-526f-4f41-a5b2-a313454188af" />
 
 *Figure 8 – GG_IT_Users nested inside DL_IT_RW.*
 
@@ -167,7 +170,7 @@ No individual user accounts were granted direct permissions.
 
 This follows Microsoft's recommended enterprise access control model.
 
-📸 **Paste Final NTFS Permission List here**
+<img width="775" height="277" alt="View Access permission list for Folder IT" src="https://github.com/user-attachments/assets/6dde699d-9881-4b66-91fb-cdf4dd60bc82" />
 
 *Figure 9 – DL_IT_RW assigned Modify permissions.*
 
@@ -179,7 +182,7 @@ Windows Effective Access was used to calculate the permissions granted to John S
 
 This confirms that Windows correctly resolves inherited group memberships before granting access.
 
-📸 **Paste Effective Access screenshot here**
+<img width="1525" height="764" alt="View Effective access for folder IT" src="https://github.com/user-attachments/assets/f495d25c-575f-4662-a153-2a864b260b45" />
 
 *Figure 10 – Effective Access verification.*
 
@@ -196,7 +199,7 @@ The test confirmed:
 - Group membership was correctly evaluated.
 - Resource permissions were enforced successfully.
 
-📸 **Paste Command Prompt access test here**
+<img width="1700" height="1397" alt="Kerberos ticket list  klist" src="https://github.com/user-attachments/assets/94d6ee4b-ab17-4260-8cb9-b8f000e21250" />
 
 *Figure 11 – Access verification from WIN10-01.*
 
@@ -210,7 +213,7 @@ The presence of Kerberos service tickets confirmed that authentication was being
 
 This demonstrates that the domain authentication process is functioning correctly.
 
-📸 **Paste klist screenshot here**
+<img width="1700" height="1397" alt="Kerberos ticket list  klist" src="https://github.com/user-attachments/assets/bd3e896a-b186-426d-9184-dd16855d4086" />
 
 *Figure 12 – Kerberos authentication verification.*
 
