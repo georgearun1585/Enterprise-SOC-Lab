@@ -46,7 +46,7 @@ ADUC provides centralized management of users, computers, Organizational Units a
 
 This console is one of the primary administration tools used by Windows Server administrators for day-to-day identity management.
 
-📸 **Paste Active Directory Users and Computers console here**
+<img width="1094" height="666" alt="AD users and computers 1" src="https://github.com/user-attachments/assets/4bbf0755-9314-4869-91f3-967c18d8a7c9" />
 
 *Figure 1 – Active Directory Users and Computers management console.*
 
@@ -67,10 +67,6 @@ The following Organizational Units were created:
 - Workstations
 - Groups
 
-📸 **Paste complete OU hierarchy here**
-
-*Figure 2 – Enterprise Organizational Unit hierarchy.*
-
 ---
 
 # Administration Organizational Unit
@@ -78,10 +74,6 @@ The following Organizational Units were created:
 The **_Administration** Organizational Unit was created to contain privileged administrative accounts and future administrative resources.
 
 Separating privileged objects from standard users improves security and allows administrative policies to be managed independently from normal user accounts.
-
-📸 **Paste _Administration OU here**
-
-*Figure 3 – Administrative Organizational Unit.*
 
 ---
 
@@ -91,10 +83,6 @@ The **People** Organizational Unit was created to contain standard domain user a
 
 Using a dedicated user Organizational Unit provides a structured location for user management and simplifies future Group Policy deployment.
 
-📸 **Paste People OU here**
-
-*Figure 4 – People Organizational Unit.*
-
 ---
 
 # Workstations Organizational Unit
@@ -103,10 +91,6 @@ The **Workstations** Organizational Unit was created to contain all domain-joine
 
 As additional systems are added to the environment they will be placed inside this Organizational Unit where workstation-specific Group Policies can later be applied.
 
-📸 **Paste Workstations OU here**
-
-*Figure 5 – Workstations Organizational Unit.*
-
 ---
 
 # Groups Organizational Unit
@@ -114,10 +98,6 @@ As additional systems are added to the environment they will be placed inside th
 The **Groups** Organizational Unit was created to store Active Directory Security Groups.
 
 Maintaining security groups inside a dedicated Organizational Unit improves administration and keeps the directory structure organised as the environment grows.
-
-📸 **Paste Groups OU here**
-
-*Figure 6 – Groups Organizational Unit.*
 
 ---
 
@@ -129,9 +109,9 @@ This account will be used throughout the remainder of the project for authentica
 
 Creating a dedicated test account reflects enterprise best practice by avoiding the use of administrative accounts for everyday activities.
 
-📸 **Paste John Smith user account here**
+<img width="1088" height="958" alt="People IT john smith" src="https://github.com/user-attachments/assets/d4599d52-9f98-4e7f-af56-9b782cd90255" />
 
-*Figure 7 – John Smith Active Directory user account.*
+*Figure 3 – John Smith Active Directory user account.*
 
 ---
 
@@ -141,9 +121,9 @@ Following account creation, the user properties were reviewed to verify the acco
 
 At this stage the account was configured with the required password settings and prepared for future assignment to enterprise security groups.
 
-📸 **Paste John Smith General tab here**
+<img width="1090" height="959" alt="John Smith properties" src="https://github.com/user-attachments/assets/01ebabf3-53a5-4219-ae77-495cedddbafa" />
 
-*Figure 8 – User account properties.*
+*Figure 4 – User account properties.*
 
 ---
 
@@ -175,9 +155,9 @@ At this stage, these groups have been created only.
 
 The implementation of Microsoft's AGDLP permission model and assignment of resource permissions will be completed during **Phase 06 – Enterprise File Server & AGDLP**.
 
-📸 **Paste Security Groups list here**
+<img width="1251" height="889" alt="AD Check Users in GG" src="https://github.com/user-attachments/assets/f9a491e8-9628-488b-88eb-de341861f5d0" />
 
-*Figure 9 – Enterprise security groups.*
+*Figure 5 – Enterprise security groups.*
 
 ---
 
@@ -192,9 +172,9 @@ The Active Directory administrative structure was verified by confirming:
 - Domain Local Security Groups were created successfully.
 - Active Directory administration reflected the planned enterprise structure.
 
-📸 **Paste completed Active Directory structure here**
+<img width="650" height="706" alt="AD Check groups user memberof" src="https://github.com/user-attachments/assets/eaea5ad6-5a4f-4d46-aa63-7105d6306d08" />
 
-*Figure 10 – Completed Active Directory administrative structure.*
+*Figure 6 – Completed Active Directory administrative structure.*
 
 ---
 
@@ -245,9 +225,9 @@ A VirtualBox snapshot was created after successfully completing the Active Direc
 
 This snapshot captures the environment before enterprise file services and permission management are introduced, providing a stable recovery point for future lab exercises.
 
-📸 **Paste VirtualBox snapshot here**
+<img width="1922" height="642" alt="Snapshot list DC01" src="https://github.com/user-attachments/assets/43d23dca-61b9-4425-a868-891e06d255ae" />
 
-*Figure 11 – VirtualBox snapshot after Phase 05.*
+*Figure 7 – VirtualBox snapshot after Phase 05.*
 
 ---
 
