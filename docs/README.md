@@ -23,18 +23,37 @@ Rather than simply documenting completed tasks, each phase explains the planning
 
 # Documentation Structure
 
+## On-Premises Infrastructure
+
 | Phase | Description | Status |
 |------|-------------|:------:|
-| 01 | Lab Planning | 🚧 In Progress |
-| 02 | Windows Server 2022 Installation | 🚧 In Progress |
-| 03 | Active Directory Deployment | ✅ Complete |
-| 04 | Windows 10 Domain Join | ⬜ Planned |
-| 05 | Active Directory Administration | ⬜ Planned |
-| 06 | Enterprise File Server & AGDLP | ⬜ Planned |
-| 07 | Group Policy | ⬜ Planned |
-| 08 | Microsoft Defender for Endpoint *(Planned)* | ⬜ Planned |
-| 09 | Microsoft Sentinel *(Planned)* | ⬜ Planned |
-| 10 | Security Monitoring & Incident Response *(Planned)* | ⬜ Planned |
+| 01 | [Lab Planning](01-Lab-Planning/) | ✅ Complete |
+| 02 | [Windows Server 2022 Installation](02-Windows-Server-Installation/) | ✅ Complete |
+| 03 | [Active Directory Deployment](03-Active-Directory/) | ✅ Complete |
+| 04 | [Windows 10 Domain Join](04-Windows-10-Domain-Join/) | ✅ Complete |
+| 05 | [Active Directory Administration](05-Active-Directory-Administration/) | ✅ Complete |
+| 06 | [Enterprise File Server & AGDLP](06-Enterprise-File-Server-%26-AGDLP/) | ✅ Complete |
+| 07 | Group Policy & Security Baseline | 🚧 In Progress |
+
+## Cloud Identity
+
+| Section | Description | Status |
+|------|-------------|:------:|
+| — | [Microsoft Entra ID – Identity Lifecycle Lab](cloud/entra-ID/Enterprise-ID-Lab/) | ✅ Complete |
+
+## Roadmap
+
+| Phase | Description | Status |
+|------|-------------|:------:|
+| 08 | Windows 11 Client | ⬜ Planned |
+| 09 | Configuration Manager (SCCM) – Site, Apps, Patching, OSD | ⬜ Planned |
+| 10 | Hybrid Identity – Entra Connect Sync | ⬜ Planned |
+| 11 | Microsoft Intune & Co-Management | ⬜ Planned |
+| 12 | Microsoft 365 & Conditional Access | ⬜ Planned |
+| 13 | Microsoft Defender for Endpoint | ⬜ Planned |
+| 14 | Splunk SIEM & Sysmon | ⬜ Planned |
+| 15 | Microsoft Sentinel | ⬜ Planned |
+| 16 | Attack Simulation & Incident Response | ⬜ Planned |
 
 ---
 
