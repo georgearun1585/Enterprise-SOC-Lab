@@ -48,6 +48,7 @@ Rather than simply documenting completed tasks, each phase explains the planning
 | 6 | [Leaver & Offboarding Workflow](cloud/entra-ID/Enterprise-ID-Lab/Section-06/) | ✅ Complete |
 | 7 | [Mover Process](cloud/entra-ID/Enterprise-ID-Lab/Section-07/) | ✅ Complete |
 | 🔧 | [Troubleshooting – Failed Sign-In Investigation](cloud/entra-ID/Enterprise-ID-Lab/Troubleshooting/Failed-Signin/) | ✅ Complete |
+
 ## Roadmap
 
 | Phase | Description | Status |
