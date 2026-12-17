@@ -54,7 +54,7 @@ The Domain Controller retained the static IP address configured during Phase 02.
 | Preferred DNS | 192.168.10.10 |
 | Internal Network | VirtualBox Internal Network |
 
-📸 **Paste IPv4 Configuration screenshot here**
+<img width="1921" height="975" alt="01  Static IPv4 Configuration (Internal Adapter)" src="https://github.com/user-attachments/assets/d880d3be-9a7d-49d5-975b-d9bc4efda00b" />
 
 *Figure 1 – Static IPv4 configuration assigned to the Domain Controller.*
 
@@ -66,7 +66,7 @@ Active Directory Domain Services and the DNS Server role were installed using th
 
 The installation also included the required management tools, allowing administration of Active Directory following server promotion.
 
-📸 **Paste Add Roles and Features Wizard screenshot here**
+<img width="2191" height="1007" alt="02 Add Roles Wizard" src="https://github.com/user-attachments/assets/a9472fa0-9055-46ae-9f18-6c289edbcdbd" />
 
 *Figure 2 – Installing the Active Directory Domain Services and DNS Server roles.*
 
@@ -78,7 +78,7 @@ The **Active Directory Domain Services** and **DNS Server** roles were selected 
 
 DNS is a critical dependency of Active Directory and provides domain name resolution for all domain-joined systems.
 
-📸 **Paste Server Roles Selection screenshot here**
+<img width="2189" height="1004" alt="03 AD DS DNS selected" src="https://github.com/user-attachments/assets/50001f5d-8ea2-4b12-86b9-e7c3b7ecc425" />
 
 *Figure 3 – Active Directory Domain Services and DNS Server selected for installation.*
 
@@ -90,9 +90,7 @@ After the installation completed successfully, Server Manager displayed the noti
 
 This notification allows the server to be promoted to a Domain Controller.
 
-📸 **Paste Installation Complete screenshot here**
-
-*Figure 4 – AD DS installation completed successfully.*
+ AD DS installation completed successfully.*
 
 ---
 
@@ -106,9 +104,7 @@ A new Active Directory forest was created using the domain name:
 
 This server became the first Domain Controller within the forest.
 
-📸 **Paste Deployment Configuration screenshot here**
-
-*Figure 5 – Creating the new Active Directory forest.*
+ – Creating the new Active Directory forest.
 
 ---
 
@@ -136,9 +132,6 @@ A delegation warning was displayed because no existing parent DNS infrastructure
 
 This warning is expected when creating a brand-new Active Directory forest in an isolated lab environment and does not affect functionality.
 
-📸 **Paste DNS Options screenshot here**
-
-*Figure 5 – DNS delegation warning during forest creation.*
 
 ---
 
@@ -162,10 +155,6 @@ Before promoting the server, Microsoft's prerequisite validation confirmed that 
 
 Although several informational warnings were displayed, no blocking errors prevented promotion.
 
-📸 **Paste Prerequisites Check screenshot here**
-
-*Figure 7 – Active Directory prerequisite validation completed successfully.*
-
 ---
 
 # Domain Controller Promotion
@@ -184,7 +173,7 @@ During promotion, the following tasks were completed automatically:
 
 The server restarted automatically to complete the promotion process.
 
-📸 **Paste Promotion Complete / Restart Required screenshot here**
+<img width="1880" height="996" alt="10 DC promotion complete" src="https://github.com/user-attachments/assets/8c45c4c9-6221-44b2-b500-0e6431c4f20b" />
 
 *Figure 8 – Domain Controller promotion completed successfully.*
 
