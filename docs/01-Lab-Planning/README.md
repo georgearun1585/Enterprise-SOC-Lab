@@ -46,7 +46,7 @@ The objectives for this phase were to:
 
 Oracle VirtualBox was selected because it provides an excellent balance between functionality, flexibility and hardware requirements. It supports multiple isolated network types, snapshots, and enterprise operating systems without requiring expensive licensing.
 
-![VirtualBox Manager]<img width="1506" height="723" alt="VirtualBox Manager showing all VMs" src="https://github.com/user-attachments/assets/87139d0a-4900-48a6-a780-ad63a69731c1" />
+<img width="1506" height="723" alt="VirtualBox Manager showing all VMs" src="https://github.com/user-attachments/assets/87139d0a-4900-48a6-a780-ad63a69731c1" />
 
 
 *Figure 1 – Oracle VirtualBox Manager showing the Enterprise SOC Lab virtual machines.*
@@ -70,7 +70,7 @@ Future phases will introduce:
 - Microsoft Sentinel
 - Additional enterprise infrastructure
 
-![Host Hardware]<img width="807" height="1270" alt="Host-system Specs" src="https://github.com/user-attachments/assets/2cfcbbba-b2fa-4319-bfb9-b656d8d95f85" />
+<img width="807" height="1270" alt="Host-system Specs" src="https://github.com/user-attachments/assets/2cfcbbba-b2fa-4319-bfb9-b656d8d95f85" />
 
 *Figure 2 – Host hardware specifications used to support the Enterprise SOC Lab.*
 
@@ -82,7 +82,7 @@ Each virtual machine was allocated sufficient CPU cores, memory and storage to p
 
 ## DC01 Hardware Configuration
 
-![DC01 Hardware]<img width="827" height="792" alt="VM hardware settings CPU-RAM for DC01" src="https://github.com/user-attachments/assets/d3d5910d-5ea0-4509-9e8a-b14ad96cc33d" />
+<img width="827" height="792" alt="VM hardware settings CPU-RAM for DC01" src="https://github.com/user-attachments/assets/d3d5910d-5ea0-4509-9e8a-b14ad96cc33d" />
 
 
 *Figure 3 – Hardware configuration assigned to the Windows Server 2022 Domain Controller.*
@@ -91,7 +91,7 @@ Each virtual machine was allocated sufficient CPU cores, memory and storage to p
 
 ## WIN10-01 Hardware Configuration
 
-![WIN10 Hardware]<img width="821" height="803" alt="VM hardware settings  for WIN10-01" src="https://github.com/user-attachments/assets/c1027c05-c5b2-402a-b059-e89d0d9ae2e3" />
+<img width="821" height="803" alt="VM hardware settings  for WIN10-01" src="https://github.com/user-attachments/assets/c1027c05-c5b2-402a-b059-e89d0d9ae2e3" />
 
 
 *Figure 4 – Hardware configuration assigned to the Windows 10 Enterprise workstation.*
@@ -114,7 +114,7 @@ This design reflects common enterprise network segmentation practices where mana
 
 The primary network adapter provides outbound internet connectivity for software installation, Windows Updates and package downloads.
 
-![DC01 NAT Adapter]<img width="1497" height="1051" alt="VM Manager Netowrk settings DC01 adapter1" src="https://github.com/user-attachments/assets/611398af-283b-4984-a6db-0e308f877575" />
+<img width="1497" height="1051" alt="VM Manager Netowrk settings DC01 adapter1" src="https://github.com/user-attachments/assets/611398af-283b-4984-a6db-0e308f877575" />
 
 
 *Figure 5 – DC01 configured with a NAT Network adapter.*
@@ -125,7 +125,7 @@ The primary network adapter provides outbound internet connectivity for software
 
 The second adapter connects the Domain Controller to the isolated enterprise network where all domain communication will occur.
 
-![DC01 Internal Adapter]<img width="1357" height="1103" alt="VM Manager Netowrk settings DC01 adapter2" src="https://github.com/user-attachments/assets/c71bcf51-87a5-4175-9327-aa75050fcaaf" />
+<img width="1357" height="1103" alt="VM Manager Netowrk settings DC01 adapter2" src="https://github.com/user-attachments/assets/c71bcf51-87a5-4175-9327-aa75050fcaaf" />
 
 
 *Figure 6 – DC01 connected to the Internal Network.*
@@ -136,7 +136,7 @@ The second adapter connects the Domain Controller to the isolated enterprise net
 
 The Windows 10 workstation communicates with the Domain Controller using the isolated Internal Network.
 
-![WIN10 Internal Adapter]<img width="1461" height="1172" alt="VM Manager Netowrk settings WIN10-01 adapter2" src="https://github.com/user-attachments/assets/9ef333b8-ec82-4c6c-8a6f-6470d1a494e3" />
+<img width="1461" height="1172" alt="VM Manager Netowrk settings WIN10-01 adapter2" src="https://github.com/user-attachments/assets/9ef333b8-ec82-4c6c-8a6f-6470d1a494e3" />
 
 
 *Figure 7 – WIN10-01 connected to the Internal Network.*
@@ -147,7 +147,7 @@ The Windows 10 workstation communicates with the Domain Controller using the iso
 
 The NAT Network was configured within VirtualBox to provide internet access to the virtual machines without exposing internal enterprise services.
 
-![NAT Network] <img width="1340" height="1173" alt="VM Manager Netowrk settings WIN10-01" src="https://github.com/user-attachments/assets/05d270fc-a086-4605-b80b-b0e666e9a316" />
+<img width="1340" height="1173" alt="VM Manager Netowrk settings WIN10-01" src="https://github.com/user-attachments/assets/05d270fc-a086-4605-b80b-b0e666e9a316" />
 
 *Figure 8 – VirtualBox NAT Network configuration.*
 
@@ -157,7 +157,7 @@ The NAT Network was configured within VirtualBox to provide internet access to t
 
 The Internal Network provides isolated communication between enterprise systems and forms the foundation of the Active Directory environment.
 
-![Internal Network]<img width="1911" height="1023" alt="VirtualBox Internal Network configuration" src="https://github.com/user-attachments/assets/dcb16968-3313-4578-b4c1-711153f972fb" />
+<img width="1911" height="1023" alt="VirtualBox Internal Network configuration" src="https://github.com/user-attachments/assets/dcb16968-3313-4578-b4c1-711153f972fb" />
 
 
 *Figure 9 – VirtualBox Internal Network configuration.*
