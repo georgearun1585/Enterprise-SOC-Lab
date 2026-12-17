@@ -29,7 +29,7 @@ Rather than simply documenting completed tasks, each phase explains the planning
 |------|-------------|:------:|
 | 01 | [Lab Planning](01-Lab-Planning/) | ✅ Complete |
 | 02 | [Windows Server 2022 Installation](02-Windows-Server-Installation/) | ✅ Complete |
-| 03 | [Active Directory Deployment]([03-Active-Directory/](https://github.com/georgearun1585/Enterprise-SOC-Lab/blob/main/docs/03-Active-Directory/%20README.md)) | ✅ Complete |
+| 03 | [Active Directory Deployment](03-Active-Directory/) | ✅ Complete |
 | 04 | [Windows 10 Domain Join](04-Windows-10-Domain-Join/) | ✅ Complete |
 | 05 | [Active Directory Administration](05-Active-Directory-Administration/) | ✅ Complete |
 | 06 | [Enterprise File Server & AGDLP](06-Enterprise-File-Server-%26-AGDLP/) | ✅ Complete |
