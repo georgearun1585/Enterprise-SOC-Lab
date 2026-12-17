@@ -1,4 +1,4 @@
-# Phase 05 – Active Directory Administration
+# Enterprise SOC Lab – Phase 05: Active Directory Administration
 
 ## Project Overview
 
@@ -60,12 +60,30 @@ Rather than storing objects inside the default Active Directory containers, dedi
 
 This approach provides a cleaner administrative structure and enables policies to be applied to specific object types.
 
-The following Organizational Units were created:
+The following Organizational Units were created at the root of the domain:
 
-- _Administration
-- People
-- Workstations
-- Groups
+| Organizational Unit | Purpose |
+|---|---|
+| **_Administration** | Privileged administrative accounts and resources |
+| **People** | Standard user accounts, organised by department |
+| **Workstations** | Domain-joined endpoint devices |
+| **Servers** | Member servers (prepared for future phases) |
+| **Groups** | Security groups |
+| **Staging** | Holding location for newly joined computers before they are moved to their final OU |
+
+Within **People**, a sub-OU was created for each department:
+
+- Executives
+- Finance
+- HR
+- IT
+- Marketing
+- Operations
+- Sales
+
+<img width="1087" height="966" alt="ADUC with people expanded" src="https://github.com/user-attachments/assets/2227ab71-1a87-40a0-a46b-931da43cb304" />
+
+*Figure 2 – Organizational Unit hierarchy, including department sub-OUs within People.*
 
 ---
 
@@ -81,7 +99,7 @@ Separating privileged objects from standard users improves security and allows a
 
 The **People** Organizational Unit was created to contain standard domain user accounts.
 
-Using a dedicated user Organizational Unit provides a structured location for user management and simplifies future Group Policy deployment.
+Each department has its own sub-OU, mirroring a typical enterprise structure. This allows department-specific Group Policies and delegated administration to be applied later without affecting other departments.
 
 ---
 
@@ -103,7 +121,7 @@ Maintaining security groups inside a dedicated Organizational Unit improves admi
 
 # Creating the First Domain User
 
-The first standard domain user account (**John Smith**) was created within the **People** Organizational Unit.
+The first standard domain user account (**John Smith**, logon name `john.smith`) was created within the **People → IT** Organizational Unit.
 
 This account will be used throughout the remainder of the project for authentication testing, file permission validation, Group Policy testing and security monitoring exercises.
 
@@ -135,23 +153,25 @@ Rather than assigning permissions directly to individual users, enterprise envir
 
 The following Global Security Groups were created:
 
-- GG_IT_Users
-- GG_HR_Users
 - GG_Finance_Users
+- GG_HR_Users
+- GG_IT_Users
+- GG_Marketing_Users
+- GG_Operations_Users
 - GG_Sales_Users
-- GG_Management_Users
-- GG_All_Staff
 
 The following Domain Local Security Groups were also created in preparation for the next phase:
 
-- DL_IT_RW
-- DL_HR_RW
 - DL_Finance_RW
+- DL_HR_RW
+- DL_IT_RW
+- DL_Marketing_RW
+- DL_Operations_RW
 - DL_Sales_RW
-- DL_Management_RW
-- DL_All_Staff_RW
 
-At this stage, these groups have been created only.
+Groups follow the naming convention defined in Phase 01: `GG_<Department>_Users` for role groups and `DL_<Department>_RW` for resource access.
+
+John Smith was added to **GG_IT_Users** as the first test member. Nesting of Global groups into Domain Local groups is completed in the next phase.
 
 The implementation of Microsoft's AGDLP permission model and assignment of resource permissions will be completed during **Phase 06 – Enterprise File Server & AGDLP**.
 
@@ -167,14 +187,15 @@ The Active Directory administrative structure was verified by confirming:
 
 - Organizational Units were successfully created.
 - The Organizational Unit hierarchy matched the planned enterprise design.
-- The John Smith domain user account was successfully created.
+- The John Smith domain user account was successfully created in People → IT.
+- John Smith is a member of GG_IT_Users.
 - Global Security Groups were created successfully.
 - Domain Local Security Groups were created successfully.
 - Active Directory administration reflected the planned enterprise structure.
 
 <img width="650" height="706" alt="AD Check groups user memberof" src="https://github.com/user-attachments/assets/eaea5ad6-5a4f-4d46-aa63-7105d6306d08" />
 
-*Figure 6 – Completed Active Directory administrative structure.*
+*Figure 6 – John Smith's group membership confirming assignment to GG_IT_Users.*
 
 ---
 
@@ -229,6 +250,8 @@ Establishing this structure before assigning permissions reduces the risk of inc
 **Verification:** The OU hierarchy now contains a single **Groups** OU at the domain root (see Figure 2).
 
 **Lesson:** Accidental deletion protection prevents an administrator from wiping out an entire OU, including every user and computer inside it, with one click. Always confirm an OU is empty before removing the protection.
+
+---
 
 # Lessons Learned
 
