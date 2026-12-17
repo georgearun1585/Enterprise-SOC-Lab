@@ -122,7 +122,7 @@ Since this was the first Domain Controller within the forest, no Read Only Domai
 
 <img width="3439" height="1402" alt="4,5,6 8 Install complete New forest DC options" src="https://github.com/user-attachments/assets/94113fe1-f7f8-4049-88c2-d1adfbfe60e8" />
 
-*Figure 4 – Domain Controller configuration options.*
+*Figure 4 – installation, forest, Domain Controller configuration options.*
 
 ---
 
