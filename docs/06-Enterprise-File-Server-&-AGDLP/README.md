@@ -1,4 +1,4 @@
-# Phase 06 – Enterprise File Server & AGDLP
+# Enterprise SOC Lab – Phase 06: Enterprise File Server & AGDLP
 
 ## Project Overview
 
@@ -33,7 +33,8 @@ The completed configuration was validated using Effective Access, Kerberos authe
 | Hypervisor | Oracle VirtualBox |
 | Domain Controller | DC01 |
 | Client | WIN10-01 |
-| Operating System | Windows Server 2022 |
+| Server OS | Windows Server 2022 |
+| Client OS | Windows 10 Enterprise |
 | Domain | corp.lab |
 | Share Location | C:\Shares\IT |
 | Authentication | Active Directory (Kerberos) |
@@ -53,6 +54,10 @@ C:\Shares\IT
 ```
 
 This folder became the protected enterprise resource used throughout the remainder of the lab.
+
+Folders were created for all six departments (Finance, HR, IT, Marketing, Operations and Sales). The **IT** share was used to demonstrate and validate the AGDLP model; the remaining departments follow the same pattern.
+
+> **Design note:** The share is hosted on DC01 due to lab resource limits. In production, file shares would be placed on a dedicated member file server rather than a Domain Controller, reducing the attack surface of the DC.
 
 <img width="2184" height="1012" alt="Server Manager Shares view" src="https://github.com/user-attachments/assets/3b78aa97-5c4e-4c2e-bf08-0a8ace8d7c4b" />
 
@@ -213,9 +218,7 @@ The presence of Kerberos service tickets confirmed that authentication was being
 
 This demonstrates that the domain authentication process is functioning correctly.
 
-<img width="1700" height="1397" alt="Kerberos ticket list  klist" src="https://github.com/user-attachments/assets/bd3e896a-b186-426d-9184-dd16855d4086" />
-
-*Figure 12 – Kerberos authentication verification.*
+The Kerberos service ticket for `cifs/DC01.corp.lab` is shown in **Figure 11**.
 
 ---
 
@@ -260,6 +263,49 @@ Rather than assigning permissions directly to user accounts, permissions are man
 This reduces administrative errors, limits privilege creep and makes permission reviews significantly easier during security audits.
 
 Using Effective Access also allows administrators to verify permissions before users access sensitive resources.
+
+---
+
+# Troubleshooting
+
+## Issue 1 – Domain user denied access to the IT share
+
+**Symptom:** From WIN10-01, `dir \\DC01\IT` as John Smith returned **"Access is denied"**, even though John was a member of `GG_IT_Users`, which was nested inside `DL_IT_RW`.
+
+**Investigation:**
+
+| Check | Command | Result |
+|---|---|---|
+| Share permissions | `Get-SmbShareAccess -Name IT` | Everyone – Full Control ✅ |
+| NTFS permissions | `(Get-Acl C:\Shares\IT).Access` | **DL_IT_RW missing** ❌ |
+
+<img width="1922" height="995" alt="Fig12-NTFS-before-after_1" src="https://github.com/user-attachments/assets/914ed856-c6e6-458e-aa52-66d95a78eb5c" />
+
+*Figure 12 – NTFS permissions before (DL_IT_RW missing) and after the fix (DL_IT_RW – Modify).*
+
+**Root cause:** The `DL_IT_RW` entry was missing from the folder's NTFS permissions. The share allowed the connection, but NTFS blocked access to the folder itself.
+
+**Fix:** Re-added `DL_IT_RW` with **Modify** permissions on `C:\Shares\IT` (Folder Properties → Security → Edit → Add).
+
+**Verification:** John Smith signed out and back in to refresh his access token, then successfully listed the share and created a test file.
+
+<img width="1026" height="767" alt="Fig13-John-access-denied-then-success_1" src="https://github.com/user-attachments/assets/930533b1-0b08-4cfc-8b79-864adfcb9c7a" />
+
+*Figure 13 – Access denied before the fix, and successful access after.*
+
+**Lesson:** Windows evaluates **both** share permissions and NTFS permissions, and the most restrictive result wins. When troubleshooting access, always check both layers.
+
+---
+
+## Issue 2 – Unintended share of the parent folder
+
+**Symptom:** Server Manager listed an additional share named **Shares**, pointing to `C:\Shares`, the parent folder containing every department's data.
+
+**Root cause:** The parent folder had been shared in addition to the IT folder, exposing the paths of all department folders over the network.
+
+**Fix:** Removed the share using **Server Manager → Shares → Stop Sharing**. The folder and its data were unaffected; only the network share was removed.
+
+**Lesson:** Share only what users need. Even when NTFS permissions protect each subfolder, exposing a parent folder increases the attack surface and contradicts the principle of least privilege.
 
 ---
 
