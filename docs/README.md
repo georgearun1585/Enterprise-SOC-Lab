@@ -35,12 +35,19 @@ Rather than simply documenting completed tasks, each phase explains the planning
 | 06 | [Enterprise File Server & AGDLP](06-Enterprise-File-Server-%26-AGDLP/) | ✅ Complete |
 | 07 | Group Policy & Security Baseline | 🚧 In Progress |
 
-## Cloud Identity
+## Cloud Identity – Microsoft Entra ID
 
 | Section | Description | Status |
 |------|-------------|:------:|
-| — | [Microsoft Entra ID – Identity Lifecycle Lab](cloud/entra-ID/Enterprise-ID-Lab/) | ✅ Complete |
-
+| — | [Entra ID Identity Lab – Overview](cloud/entra-ID/Enterprise-ID-Lab/) | ✅ Complete |
+| 1 | [Department Security Groups](cloud/entra-ID/Enterprise-ID-Lab/Section-01/) | ✅ Complete |
+| 2 | [Cloud User Creation](cloud/entra-ID/Enterprise-ID-Lab/Section-02/) | ✅ Complete |
+| 3 | [Member vs Guest Accounts](cloud/entra-ID/Enterprise-ID-Lab/Section-03/) | ✅ Complete |
+| 4 | [Administrative Roles & Least Privilege](cloud/entra-ID/Enterprise-ID-Lab/Section-04/) | ✅ Complete |
+| 5 | [Password Reset & Session Revocation](cloud/entra-ID/Enterprise-ID-Lab/Section-05/) | ✅ Complete |
+| 6 | [Leaver & Offboarding Workflow](cloud/entra-ID/Enterprise-ID-Lab/Section-06/) | ✅ Complete |
+| 7 | [Mover Process](cloud/entra-ID/Enterprise-ID-Lab/Section-07/) | ✅ Complete |
+| 🔧 | [Troubleshooting – Failed Sign-In Investigation](cloud/entra-ID/Enterprise-ID-Lab/Troubleshooting/Failed-Signin/) | ✅ Complete |
 ## Roadmap
 
 | Phase | Description | Status |
