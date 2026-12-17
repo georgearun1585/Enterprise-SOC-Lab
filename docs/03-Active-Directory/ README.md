@@ -145,7 +145,7 @@ This short name is used by legacy authentication protocols and remains visible d
 
 <img width="3434" height="1413" alt="8 NetBIOS name" src="https://github.com/user-attachments/assets/f2dad309-8794-4fe3-a929-cbfc163b161b" />
 
-*Figure 6 – NetBIOS name automatically configured as CORP.*
+*Figure 5 – NetBIOS name automatically configured as CORP.*
 
 ---
 
@@ -175,7 +175,7 @@ The server restarted automatically to complete the promotion process.
 
 <img width="1880" height="996" alt="10 DC promotion complete" src="https://github.com/user-attachments/assets/8c45c4c9-6221-44b2-b500-0e6431c4f20b" />
 
-*Figure 8 – Domain Controller promotion completed successfully.*
+*Figure 6 – Domain Controller promotion completed successfully.*
 
 ---
 
@@ -191,7 +191,7 @@ This confirmed that Active Directory was operational.
 
 <img width="1918" height="1080" alt="11 CORP Administrator logon" src="https://github.com/user-attachments/assets/6ecc524e-dde2-4090-bb45-9811348cb7d2" />
 
-*Figure 9 – First successful logon to the newly promoted Domain Controller.*
+*Figure 7 – First successful logon to the newly promoted Domain Controller.*
 
 ---
 
@@ -203,7 +203,7 @@ The Active Directory Domain Services and DNS Server roles were successfully inst
 
 <img width="1019" height="726" alt="12 ServerManager Dashboard  after AD DS" src="https://github.com/user-attachments/assets/f8436d75-646e-456e-9786-676dd4d383bb" />
 
-*Figure 10 – Server Manager showing the installed server roles.*
+*Figure 8 – Server Manager showing the installed server roles.*
 
 ---
 
@@ -215,7 +215,7 @@ The **corp.lab** domain was present and ready for creation of users, computers, 
 
 <img width="1094" height="666" alt="13 AD users and computers 1" src="https://github.com/user-attachments/assets/976e164c-eabc-4718-a5f3-5edfa2c2b7c6" />
 
-*Figure 11 – Newly created corp.lab Active Directory domain.*
+*Figure 9 – Newly created corp.lab Active Directory domain.*
 
 ---
 
@@ -227,7 +227,7 @@ These records allow domain-joined computers to locate Domain Controllers and aut
 
 <img width="3440" height="1440" alt="14 DNS Manager" src="https://github.com/user-attachments/assets/7bc8ec50-ebc8-43e5-8534-6b0f03406229" />
 
-*Figure 12 – DNS successfully configured for the corp.lab domain.*
+*Figure 10 – DNS successfully configured for the corp.lab domain.*
 
 ---
 
@@ -250,7 +250,7 @@ The environment successfully passed all primary health checks required for conti
 
 <img width="3439" height="1440" alt="15 DCdiag" src="https://github.com/user-attachments/assets/40ba5ea7-aedb-410d-b89b-c7a7dda6bc8e" />
 
-*Figure 13 – Domain Controller health validation using dcdiag.*
+*Figure 11 – Domain Controller health validation using dcdiag.*
 
 ---
 
@@ -262,7 +262,7 @@ The presence of both **SYSVOL** and **NETLOGON** confirmed that Active Directory
 
 <img width="3431" height="1440" alt="16 Netshare on DC01" src="https://github.com/user-attachments/assets/53f45de6-bcd5-44fd-9d9f-7742f33680ce" />
 
-*Figure 14 – Verification of SYSVOL and NETLOGON shares.*
+*Figure 12 – Verification of SYSVOL and NETLOGON shares.*
 
 ---
 
