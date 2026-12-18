@@ -44,7 +44,7 @@ The goal is to demonstrate practical skills across **Windows infrastructure, ide
 | 04 | [Windows 10 Domain Join](docs/04-Windows-10-Domain-Join/) | Domain join, Kerberos verification | ✅ |
 | 05 | [Active Directory Administration](docs/05-Active-Directory-Administration/) | Department OU design, users, security groups | ✅ |
 | 06 | [Enterprise File Server & AGDLP](docs/06-Enterprise-File-Server-%26-AGDLP/) | Share + NTFS permissions, AGDLP, Effective Access | ✅ |
-| 07 | Group Policy & Security Baseline | Defender AV, firewall, advanced audit policy | 🚧 |
+| 07 | [Group Policy & Security Baseline | Defender AV, firewall, advanced audit policy](docs/07-Group-Policy-&-Security-Baseline)| 🚧 |
 
 ### Cloud Identity – Microsoft Entra ID
 
