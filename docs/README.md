@@ -33,7 +33,7 @@ Rather than simply documenting completed tasks, each phase explains the planning
 | 04 | [Windows 10 Domain Join](04-Windows-10-Domain-Join/) | ✅ Complete |
 | 05 | [Active Directory Administration](05-Active-Directory-Administration/) | ✅ Complete |
 | 06 | [Enterprise File Server & AGDLP](06-Enterprise-File-Server-%26-AGDLP/) | ✅ Complete |
-| 07 | Group Policy & Security Baseline | 🚧 In Progress |
+| 07 | [Group Policy & Security Baseline](07-Group-Policy-&-Security-Baseline/)| ✅ Complete |
 
 ## Cloud Identity – Microsoft Entra ID
 
